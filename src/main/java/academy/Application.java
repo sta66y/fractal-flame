@@ -1,63 +1,89 @@
 package academy;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import java.io.File;
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
+import java.nio.file.Path;
+import java.util.List;
+import java.util.concurrent.Callable;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
-import picocli.CommandLine.Parameters;
+import render.function.Function;
 
-@Command(name = "Application Example", version = "Example 1.0", mixinStandardHelpOptions = true)
-public class Application implements Runnable {
-    private static final Logger LOGGER = LoggerFactory.getLogger(Application.class);
-    private static final ObjectReader YAML_READER =
-            new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
+@Command(name = "Генератор фрактального пламени", version = "1.0", mixinStandardHelpOptions = true)
+public class Application implements Callable<Integer> {
 
     @Option(
-            names = {"-s", "--font-size"},
-            description = "Font size",
-            defaultValue = "12")
-    int fontSize;
-
-    @Parameters(
-            paramLabel = "<word>",
-            defaultValue = "Hello, picocli",
-            description = "Words to be translated into ASCII art.")
-    private String[] words;
+        names = {"-w", "--width"},
+        description = "Ширина изображения в px",
+        defaultValue = "1920"
+    )
+    private int width;
 
     @Option(
-            names = {"-c", "--config"},
-            description = "Path to JSON config file")
-    private File configPath;
+        names = {"-h", "--height"},
+        description = "Высота изображения в px",
+        defaultValue = "1080"
+    )
+    private int height;
 
-    public static void main(String[] args) {
-        int exitCode = new CommandLine(new Application()).execute(args);
-        System.exit(exitCode);
-    }
+    @Option(
+        names = {"--seed"},
+        description = "Начальное значение генератора",
+        defaultValue = "5.1234"
+    )
+    private double seed;
+
+    @Option(
+        names = {"-i", "--iteration-count"},
+        description = "Количество итераций генерации",
+        defaultValue = "2500"
+    )
+    private int iterationCount;
+
+    @Option(
+        names = {"-o", "--output-path"},
+        description = "Относительный путь до файла, в который нужно записать изображение в формате PNG",
+        defaultValue = "result.png"
+    )
+    private Path output;
+
+    @Option(
+        names = {"-t", "--threads"},
+        description = "Количество потоков",
+        defaultValue = "1"
+    )
+    private int threadCount;
+
+    @Option(
+        names = {"-ap", "--affine-params"},
+        description = "Конфигурация аффинных преобразований, строка формата <a>,<b>,<c>,<d>,<e>,<f>"
+        //TODO подумать либо дефолт сделать, либо не обязательным
+    )
+    private String affineParams;
+
+    @Option(
+        names = {"-f", "--functions"},
+        description = "Конфигурация применяемых методов трансформации формата <функция_N>:<вес_функции>,<функция_N>:<вес_функции>",
+        required = true
+    )
+    private List<Function> functions; //TODO конвертер сделать
+
+    @Option(
+        names = {"--config"},
+        description = "Относительный путь до файла конфигурации"
+    )
+    private Path configPath;
+
 
     @Override
-    public void run() {
-        var config = loadConfig();
-        LOGGER.atInfo().addKeyValue("config", config).log("Config content");
-
-        // ... logic
+    public Integer call() throws Exception {
+        return 0;
     }
 
-    private AppConfig loadConfig() {
-        // fill with cli options
-        if (configPath == null) return new AppConfig(fontSize, words);
+    public static void main(String[] args) {
+        CommandLine cmd = new CommandLine(new Application());
 
-        // use config file if provided
-        try {
-            return YAML_READER.readValue(configPath, AppConfig.class);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+        int exitCode = cmd.execute(args);
+        System.exit(exitCode);
     }
 }
