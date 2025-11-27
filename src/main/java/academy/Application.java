@@ -1,16 +1,24 @@
 package academy;
 
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.Callable;
+import model.AffineParams;
+import model.Config;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
-import render.function.Function;
+import reader.JsonReader;
+import render.transformation.Transformation;
 
 @Command(name = "Генератор фрактального пламени", version = "1.0", mixinStandardHelpOptions = true)
 public class Application implements Callable<Integer> {
+
+    private final static Logger logger = LogManager.getLogger(Application.class);
 
     @Option(
         names = {"-w", "--width"},
@@ -59,14 +67,13 @@ public class Application implements Callable<Integer> {
         description = "Конфигурация аффинных преобразований, строка формата <a>,<b>,<c>,<d>,<e>,<f>"
         //TODO подумать либо дефолт сделать, либо не обязательным
     )
-    private String affineParams;
+    private AffineParams affineParams; //TODO конвертер
 
     @Option(
         names = {"-f", "--functions"},
-        description = "Конфигурация применяемых методов трансформации формата <функция_N>:<вес_функции>,<функция_N>:<вес_функции>",
-        required = true
+        description = "Конфигурация применяемых методов трансформации формата <функция_N>:<вес_функции>,<функция_N>:<вес_функции>"
     )
-    private List<Function> functions; //TODO конвертер сделать
+    private List<Transformation> transformations; //TODO конвертер сделать
 
     @Option(
         names = {"--config"},
@@ -76,8 +83,31 @@ public class Application implements Callable<Integer> {
 
 
     @Override
-    public Integer call() throws Exception {
-        return 0;
+    public Integer call() {
+        try {
+            if (configPath != null) {
+                readFromConfig(output);
+            }
+
+            //TODO валидация affine
+
+            return 0;
+        } catch (IOException e) {
+            logger.fatal(e);
+            return 2;
+        }
+    }
+
+    private void readFromConfig(Path output) throws IOException {
+        Config config = JsonReader.readJson(output);
+        height = config.getSize().height();
+        width = config.getSize().width();
+        seed = config.getSeed();
+        iterationCount = config.getIterationCount();
+        output = config.getOutputPath();
+        threadCount = config.getThreads();
+        affineParams = config.getAffineParams();
+        transformations = config.getTransformations();
     }
 
     public static void main(String[] args) {
