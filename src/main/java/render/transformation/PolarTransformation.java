@@ -4,7 +4,7 @@ import java.awt.Color;
 
 
 public class PolarTransformation extends AbstractTransformation{
-    public PolarTransformation(int weight, Color color, AffineTransformation affineTransformation) {
+    public PolarTransformation(double weight, Color color, AffineTransformation affineTransformation) {
         super(weight, color, affineTransformation);
     }
 

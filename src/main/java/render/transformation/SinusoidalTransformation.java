@@ -4,7 +4,7 @@ import java.awt.Color;
 
 
 public class SinusoidalTransformation extends AbstractTransformation{
-    public SinusoidalTransformation(int weight, Color color, AffineTransformation affineTransformation) {
+    public SinusoidalTransformation(double weight, Color color, AffineTransformation affineTransformation) {
         super(weight, color, affineTransformation);
     }
 

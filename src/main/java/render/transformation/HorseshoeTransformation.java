@@ -4,7 +4,7 @@ import java.awt.Color;
 
 
 public class HorseshoeTransformation extends AbstractTransformation{
-    public HorseshoeTransformation(int weight, Color color, AffineTransformation affineTransformation) {
+    public HorseshoeTransformation(double weight, Color color, AffineTransformation affineTransformation) {
         super(weight, color, affineTransformation);
     }
 

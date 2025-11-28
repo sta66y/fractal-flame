@@ -4,7 +4,7 @@ import java.awt.Color;
 
 
 public class HeartTransformation extends AbstractTransformation{
-    public HeartTransformation(int weight, Color color, AffineTransformation affineTransformation) {
+    public HeartTransformation(double weight, Color color, AffineTransformation affineTransformation) {
         super(weight, color, affineTransformation);
     }
 

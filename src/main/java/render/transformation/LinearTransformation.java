@@ -4,7 +4,7 @@ import java.awt.Color;
 
 
 public class LinearTransformation extends AbstractTransformation{
-    public LinearTransformation(int weight, Color color, AffineTransformation affineTransformation) {
+    public LinearTransformation(double weight, Color color, AffineTransformation affineTransformation) {
         super(weight, color, affineTransformation);
     }
 

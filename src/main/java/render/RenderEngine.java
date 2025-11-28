@@ -1,6 +1,9 @@
 package render;
 
+import io.JsonReader;
 import model.Histogram;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import render.transformation.Transformation;
 import java.util.Map;
 import java.util.Random;
@@ -8,19 +11,21 @@ import java.util.Set;
 import java.util.TreeMap;
 
 public class RenderEngine {
+    private static final Logger logger = LogManager.getLogger(RenderEngine.class);
+
     private final Set<Transformation> transformations;
     private final Random random;
     private final TreeMap<Double, Transformation> scaleWeights;
 
-    private final double VIEW_MIN_X = -2;
-    private final double VIEW_MIN_Y = -2;
-    private final double VIEW_MAX_X = 2;
-    private final double VIEW_MAX_Y = 2;
+    private final double VIEW_MIN_X = -1;
+    private final double VIEW_MIN_Y = -1;
+    private final double VIEW_MAX_X = 1;
+    private final double VIEW_MAX_Y = 1;
 
     private RenderEngine(Set<Transformation> transformations, Random random, TreeMap<Double, Transformation> scaleWeights){
         this.transformations = transformations;
         this.random = new Random();
-        this.scaleWeights = new TreeMap<>();
+        this.scaleWeights = scaleWeights;
     };
 
     public static RenderEngine create(Set<Transformation> transformations, long seed) {
@@ -28,12 +33,15 @@ public class RenderEngine {
     }
 
     public Histogram render(int width, int height, int iterationsCount) {
+        logger.info("Создание гистограммы");
         Histogram histogram = new Histogram(width, height);
 
+        logger.info("Поиск стартовых координат");
         double[] startPoint = getStartCoordinates();
         double y = startPoint[0];
         double x = startPoint[1];
 
+        logger.info("Рендер...");
         for (int iteration = -20; iteration < iterationsCount; iteration++) {
             Transformation transformation = getRandomTransformation(this.transformations, this.scaleWeights);
 
@@ -51,6 +59,8 @@ public class RenderEngine {
                 }
             }
         }
+
+        logger.info("Рендер завершен");
 
         return histogram;
     }
@@ -80,6 +90,7 @@ public class RenderEngine {
 
     }
     private static TreeMap<Double, Transformation> getScaleWeights(Set<Transformation> transformations) {
+        logger.info("Генерация шкалы весов трансформаций");
         TreeMap<Double, Transformation> scale = new TreeMap<>();
         double total = 0;
         for (Transformation transformation : transformations) {
