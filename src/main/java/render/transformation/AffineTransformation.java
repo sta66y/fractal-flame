@@ -12,7 +12,7 @@ public class AffineTransformation {
         this.f = f;
     }
 
-    public double[] apply(double x, double y) {
+    public double[] apply(double y, double x) {
         return new double[]{
             a * x + b * y + c,
             d * x + e * y + f

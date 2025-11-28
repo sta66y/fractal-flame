@@ -1,6 +1,6 @@
 package render.transformation;
 
-import model.Color;
+import java.awt.Color;
 
 public abstract class AbstractTransformation implements Transformation{
 

@@ -1,9 +1,9 @@
 package render.transformation;
 
-import model.Color;
+import java.awt.Color;
 
 public interface Transformation {
     int getWeight();
     Color getColor();
-    double[] apply(double x, double y);
+    double[] apply(double y, double x);
 }
