@@ -1,22 +1,29 @@
 package render.transformation;
 
+import model.AffineParams;
 import java.util.Random;
 
 public class AffineTransformation {
     private double a, b, c, d, e, f;
     private Random random;
 
-
-    public AffineTransformation(double a, double b, double c, double d, double e, double f) {
-        this.a = a;
-        this.b = b;
-        this.c = c;
-        this.d = d;
-        this.e = e;
-        this.f = f;
+    //TODO подумать про синглтон
+    public static AffineTransformation create(AffineParams affineParams) {
+        if (affineParams == null) {
+            return new AffineTransformation();
+        } else return new AffineTransformation(affineParams);
     }
 
-    public AffineTransformation() {
+    private AffineTransformation(AffineParams affineParams) {
+        this.a = affineParams.a();
+        this.b = affineParams.b();
+        this.c = affineParams.c();
+        this.d = affineParams.d();
+        this.e = affineParams.e();
+        this.f = affineParams.f();
+    }
+
+    private AffineTransformation() {
         random = new Random();
         generateAffineParams();
     }
