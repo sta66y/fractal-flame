@@ -2,6 +2,7 @@ package model;
 
 import java.awt.Color;
 import java.util.Arrays;
+import java.util.stream.Stream;
 
 public class Histogram {
     public int getWidth() {
@@ -48,34 +49,30 @@ public class Histogram {
         return Arrays.stream(hitCount).max().getAsInt();
     }
 
-    public long getGreenSum(int index) {
-        return greenSum[index];
-    }
-
-    public void setGreenSum(int index, long value) {
-        greenSum[index] = value;
-    }
-
-    public long getRedSum(int index) {
-        return redSum[index];
-    }
-
-    public void setRedSum(int index, long value) {
-        redSum[index] = value;
-    }
-
-    public long getBlueSum(int index) {
-        return blueSum[index];
-    }
-
-    public void setBlueSum(int index, long value) {
-        blueSum[index] = value;
-    }
-
     public int getHitCount(int index) {
         return hitCount[index];
     }
+
+    public long getMaxColor() {
+        return Stream.of(redSum, greenSum, blueSum)
+            .flatMapToLong(Arrays::stream)
+            .max()
+            .orElse(0);
+    }
+
     public int getSize() {
         return height * width;
+    }
+
+    public long[] getGreenSum() {
+        return greenSum;
+    }
+
+    public long[] getRedSum() {
+        return redSum;
+    }
+
+    public long[] getBlueSum() {
+        return blueSum;
     }
 }
