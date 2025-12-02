@@ -3,18 +3,14 @@ package image;
 import model.Histogram;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.nio.file.Path;
 
 public class ImageCreator {
     private static final Logger logger = LogManager.getLogger(ImageCreator.class);
 
-
-    public static BufferedImage createImage(Histogram histogram) {
+    public BufferedImage createImage(Histogram histogram) {
         int height = histogram.getHeight();
-        int weight = histogram.getWeight();
+        int weight = histogram.getWidth();
         BufferedImage image = new BufferedImage(weight, height, BufferedImage.TYPE_INT_RGB);
 
         logger.info("Создание изображения");
@@ -33,10 +29,5 @@ public class ImageCreator {
         }
 
         return image;
-    }
-
-    public static void writeImage(BufferedImage image, Path path) throws IOException {
-        logger.info("Запись изображения");
-        ImageIO.write(image, "png", path.toFile());
     }
 }
