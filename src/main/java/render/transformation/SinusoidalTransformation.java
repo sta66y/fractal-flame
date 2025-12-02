@@ -9,14 +9,14 @@ public class SinusoidalTransformation extends AbstractTransformation{
     }
 
     @Override
-    public double[] apply(double y, double x) {
-        double[] affineResult = affineTransformation.apply(y, x);
-        double y1 = affineResult[0];
-        double x1 = affineResult[1];
+    public double[] apply(double x, double y) {
+        double[] affineResult = affineTransformation.apply(x, y);
+        double x1 = affineResult[0];
+        double y1 = affineResult[1];
 
         double x2 = Math.sin(x1);
         double y2 = Math.sin(y1);
 
-        return new double[]{y2, x2};
+        return new double[]{x2, y2};
     }
 }

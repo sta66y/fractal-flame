@@ -9,16 +9,16 @@ public class HorseshoeTransformation extends AbstractTransformation{
     }
 
     @Override
-    public double[] apply(double y, double x) {
-        double[] affineResult = affineTransformation.apply(y, x);
-        double y1 = affineResult[0];
-        double x1 = affineResult[1];
+    public double[] apply(double x, double y) {
+        double[] affineResult = affineTransformation.apply(x, y);
+        double x1 = affineResult[0];
+        double y1 = affineResult[1];
 
         double sqrt = Math.sqrt(Math.pow(x1, 2) + Math.pow(y1, 2));
 
-        double x2 = 1/sqrt * ((x1 - y1) * (x1 + y1));
-        double y2 = 2 * x1 * y1;
+        double x2 = (x1 - y1) * (x1 + y1) / sqrt;
+        double y2 = (2 * x1 * y1) / sqrt;
 
-        return new double[]{y2, x2};
+        return new double[]{x2, y2};
     }
 }

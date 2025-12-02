@@ -4,15 +4,15 @@ import java.awt.Color;
 import java.util.Arrays;
 
 public class Histogram {
-    public int getWeight() {
-        return weight;
+    public int getWidth() {
+        return width;
     }
 
     public int getHeight() {
         return height;
     }
 
-    private final int weight;
+    private final int width;
     private final int height;
 
     private long[] greenSum;
@@ -21,8 +21,8 @@ public class Histogram {
 
     private final int[] hitCount;
 
-    public Histogram(int weight, int height) {
-        this.weight = weight;
+    public Histogram(int width, int height) {
+        this.width = width;
         this.height = height;
 
         int size = getSize();
@@ -34,8 +34,8 @@ public class Histogram {
         hitCount = new int[size];
     }
 
-    public void addPoint(int y, int x, Color color) {
-        int index = y * weight + x;
+    public void addPoint(int x, int y, Color color) {
+        int index = y * width + x;
 
         greenSum[index] += color.getGreen();
         redSum[index] += color.getRed();
@@ -76,6 +76,6 @@ public class Histogram {
         return hitCount[index];
     }
     public int getSize() {
-        return height * weight;
+        return height * width;
     }
 }
