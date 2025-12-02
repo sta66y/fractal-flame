@@ -1,14 +1,13 @@
 package academy;
 
-
-import java.awt.Color;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Callable;
-import cli.converter.TransformationConverter;
+import cli.converter.AffineParamsConverter;
 import image.ImageCreator;
 import image.LogCorrection;
 import io.ImageWriter;
@@ -22,13 +21,8 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import io.JsonReader;
 import render.RenderEngine;
-import render.transformation.AffineTransformation;
-import render.transformation.HeartTransformation;
-import render.transformation.HorseshoeTransformation;
-import render.transformation.LinearTransformation;
-import render.transformation.PolarTransformation;
-import render.transformation.SinusoidalTransformation;
 import render.transformation.Transformation;
+import render.transformation.TransformationFactory;
 
 @Command(name = "Генератор фрактального пламени", version = "1.0", mixinStandardHelpOptions = true)
 public class Application implements Callable<Integer> {
@@ -57,11 +51,11 @@ public class Application implements Callable<Integer> {
     private double seed;
 
     @Option(
-        names = {"-i", "--iteration-count"},
+        names = {"-i", "-n", "--iteration-count"},
         description = "Количество итераций генерации",
         defaultValue = "9211121"
     )
-    private int iterationCount;
+    private long iterationCount;
 
     @Option(
         names = {"-o", "--output-path"},
@@ -79,16 +73,18 @@ public class Application implements Callable<Integer> {
 
     @Option(
         names = {"-ap", "--affine-params"},
-        description = "Конфигурация аффинных преобразований, строка формата <a>,<b>,<c>,<d>,<e>,<f>"
-        //TODO подумать либо дефолт сделать, либо не обязательным
+        description = "Конфигурация аффинных преобразований, строка формата <a>,<b>,<c>,<d>,<e>,<f>",
+        converter = AffineParamsConverter.class
     )
-    private AffineParams affineParams; //TODO конвертер
+    private AffineParams affineParams;
 
     @Option(
         names = {"-f", "--functions"},
-        description = "Конфигурация применяемых методов трансформации формата <функция_N>:<вес_функции>,<функция_N>:<вес_функции>"
+        description = "Конфигурация применяемых методов трансформации формата <функция_N>:<вес_функции>,<функция_N>:<вес_функции>",
+        split = ","
     )
-    private Set<Transformation> transformations = new HashSet<>(); //TODO конвертер сделать
+    private List<String> transformationStrings;
+    private List<Transformation> transformations;
 
     @Option(
         names = {"--config"},
@@ -104,23 +100,24 @@ public class Application implements Callable<Integer> {
                 readFromConfig(output);
             }
 
-            transformations.add(new HeartTransformation(1, Color.RED, new AffineTransformation()));
-            transformations.add(new HorseshoeTransformation(1, Color.BLUE, new AffineTransformation()));
-            transformations.add(new SinusoidalTransformation(1, Color.YELLOW, new AffineTransformation()));
-            transformations.add(new LinearTransformation(1, Color.WHITE, new AffineTransformation()));
-            transformations.add(new PolarTransformation(1, Color.MAGENTA, new AffineTransformation()));
+            transformations = setTransformations();
+
+            showConfiguration();
 
             RenderEngine renderEngine = RenderEngine.create(transformations, (long) seed);
             Histogram histogram = renderEngine.render(width, height, iterationCount);
 
             Path path = Path.of("asd");
-            ImageCreator.writeImage(ImageCreator.createImage(histogram), path);
+            ImageCreator imageCreator = new ImageCreator();
+            ImageWriter imageWriter = new ImageWriter();
+
+            imageWriter.writeImage(imageCreator.createImage(histogram), path);
+
 
             LogCorrection.applyLogCorrection(histogram);
 
-            ImageCreator.writeImage(ImageCreator.createImage(histogram), output);
+            imageWriter.writeImage(imageCreator.createImage(histogram), output);
 
-            //TODO валидация affine
 
             return 0;
         } catch (IOException e) {
@@ -129,7 +126,40 @@ public class Application implements Callable<Integer> {
         }
     }
 
+    private List<Transformation> setTransformations() throws IOException {
+        logger.info("Преобразование трансформаций");
+        List<Transformation> transformations = new ArrayList<>();
+        for (String s : transformationStrings) {
+            String[] parts = s.split(":");
+            String name = parts[0];
+            double weight = Double.parseDouble(parts[1]);
+
+            transformations.add(TransformationFactory.createTransformation(name, weight, affineParams));
+        }
+
+        if (transformations.isEmpty())
+            throw new IOException("Не выбраны трансформации");
+
+        return transformations;
+    }
+
+    private void showConfiguration() {
+        logger.info("Выбранная конфигурация:");
+        logger.info("Размеры изображения: {} на {}", width, height);
+        logger.info("Ключ генерации: {}", seed);
+        logger.info("Количество итераций: {}", iterationCount);
+        logger.info("Путь для сохранения изображения: {}", output);
+        logger.info("Количество потоков: {}", threadCount);
+
+        if (affineParams == null) logger.info("Аффинные параметры будут выбираться рандомно");
+        else logger.info("Аффинные параметры: {}", affineParams);
+
+        logger.info("Трансформации: ");
+        transformations.forEach(t -> logger.info("{} : {} : {}", t.getClass(), t.getWeight(), t.getColor()));
+    }
+
     private void readFromConfig(Path output) throws IOException {
+        logger.info("Чтение конфигурации из {}", configPath);
         Config config = JsonReader.readJson(output);
         height = config.getSize().height();
         width = config.getSize().width();
@@ -138,7 +168,7 @@ public class Application implements Callable<Integer> {
         output = config.getOutputPath();
         threadCount = config.getThreads();
         affineParams = config.getAffineParams();
-        transformations = config.getTransformations();
+        //transformations = config.getTransformations();//TODO
     }
 
     public static void main(String[] args) {
