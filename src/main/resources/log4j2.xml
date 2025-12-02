@@ -1,30 +1,30 @@
-<Configuration xmlns="https://logging.apache.org/xml/ns"
-               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-               xsi:schemaLocation="
-                   https://logging.apache.org/xml/ns
-                   https://logging.apache.org/xml/ns/log4j-config-2.xsd">
-
+<Configuration status="WARN">  <!-- status="WARN" для логов самой log4j -->
     <Appenders>
-        <File name="FILE_JSON" fileName="logs/${date:yyyy-MM-dd-HH-mm-ss}.log">
-            <JsonTemplateLayout eventTemplateUri="classpath:LogLayout.json"/>
-        </File>
-
-        <Console name="STDOUT" target="SYSTEM_OUT">
-            <PatternLayout pattern="%d{HH:mm:ss.SSS} %highlight{%-5p} [%c] %m%n" disableAnsi="false"/>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout
+                pattern="%d{HH:mm:ss.SSS} %highlight{%-5level} [%c{1.}] %m%n"
+                disableAnsi="false"/>
         </Console>
+        <File name="File" fileName="logs/app-${date:yyyy-MM-dd}.log">
+            <PatternLayout
+                pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%c{1.}] %m%n"/>
+        </File>
     </Appenders>
 
     <Loggers>
-        <!-- сторонние предупреждения -->
-        <Logger name="com.sun" level="WARN"/>
-        <Logger name="jdk.event.security" level="INFO"/>
-        <Logger name="sun.rmi" level="WARN"/>
-        <Logger name="sun.rmi.transport" level="WARN"/>
+<!--        <Logger name="render" level="DEBUG" additivity="false">-->
+<!--            <AppenderRef ref="Console"/>-->
+<!--            <AppenderRef ref="File"/>-->
+<!--        </Logger>-->
 
-        <!-- Корневой логгер -->
+<!--        <Logger name="model" level="DEBUG" additivity="false">-->
+<!--            <AppenderRef ref="Console"/>-->
+<!--            <AppenderRef ref="File"/>-->
+<!--        </Logger>-->
+
         <Root level="INFO">
-            <AppenderRef ref="FILE_JSON"/>
-            <AppenderRef ref="STDOUT"/>
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
         </Root>
     </Loggers>
 </Configuration>
