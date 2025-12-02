@@ -16,102 +16,130 @@ public class RenderEngine {
     private final Random random;
     private final TreeMap<Double, Transformation> scaleWeights;
 
-    private double VIEW_MIN_X;
-    private double VIEW_MIN_Y;
-    private double VIEW_MAX_X;
-    private double VIEW_MAX_Y;
+    private double viewMinX;
+    private double viewMinY;
+    private double viewMaxX;
+    private double viewMaxY;
 
-    private static final int WARMUP_ITERATIONS = 10000;
-    private static final int COUNT_ITERATION_FOR_LOG = 100000000;
+    private static final int WARMUP_ITERATIONS = 1000;
+    private static final int BOUNDS_ITERATIONS = 10000;
+    private static final int LOG_INTERVAL = 1000000;
 
-    private RenderEngine(List<Transformation> transformations, Random random, TreeMap<Double, Transformation> scaleWeights){
+    private static final double START_X_POSITION = 0;
+    private static final double START_Y_POSITION = 0;
+
+    private RenderEngine(List<Transformation> transformations, Random random, TreeMap<Double, Transformation> scaleWeights) {
         this.transformations = transformations;
         this.random = random;
         this.scaleWeights = scaleWeights;
-    };
+    }
 
     public static RenderEngine create(List<Transformation> transformations, long seed) {
-        return new RenderEngine(transformations, new Random(seed), getScaleWeights(transformations));
+        logger.info("Создание RenderEngine с seed = {}", seed);
+        TreeMap<Double, Transformation> scaleWeights = getScaleWeights(transformations);
+        RenderEngine engine = new RenderEngine(transformations, new Random(seed), scaleWeights);
+        engine.calculateBounds();
+        return engine;
     }
 
     public Histogram render(int width, int height, long iterationsCount) {
-        logger.info("Создание гистограммы");
+        logger.info("Начало рендеринга: {}x{}, {} итераций", width, height, iterationsCount);
+
         Histogram histogram = new Histogram(width, height);
 
-        logger.info("Нахождение границ фрактала");
-        findBounds();
-        logger.info("Границы: minX = {}, minY = {}, maxX = {}, maxY = {}", VIEW_MIN_X, VIEW_MIN_Y, VIEW_MAX_X, VIEW_MAX_Y);
+        double x = START_X_POSITION;
+        double y = START_Y_POSITION;
 
-        double x = 0;
-        double y = 0;
+        logger.info("Прогрев ({} итераций)...", WARMUP_ITERATIONS);
+        for (int i = 0; i < WARMUP_ITERATIONS; i++) {
+            Transformation transformation = getRandomTransformation();
+            double[] nextPoint = transformation.apply(x, y);
+            x = nextPoint[0];
+            y = nextPoint[1];
+        }
 
-        logger.info("Рендер...");
-        for (long iteration = -WARMUP_ITERATIONS; iteration < iterationsCount; iteration++) {
-            if (iteration % COUNT_ITERATION_FOR_LOG == 0)
-                logger.info("Итерация номер {}", iteration);
+        logger.info("Рендеринг...");
+
+
+        for (long iteration = 0; iteration < iterationsCount; iteration++) {
+            if (iteration > 0 && iteration % LOG_INTERVAL == 0) {
+                long progress = (long) ((double) iteration / iterationsCount * 100);
+                logger.info("Прогресс: {}/{} = {}%)",
+                    iteration, iterationsCount, progress);
+            }
 
             Transformation transformation = getRandomTransformation();
-
-            logger.debug("Выбранная трансформация: {}", transformation.getClass());
-
             double[] nextPoint = transformation.apply(x, y);
             x = nextPoint[0];
             y = nextPoint[1];
 
-            logger.debug("Преобразованные мировые координаты: x = {}, y = {}", x, y);
-
-            if (iteration >= 0) {
-                if (y > VIEW_MIN_Y && y < VIEW_MAX_Y && x > VIEW_MIN_X && x < VIEW_MAX_X) {
-                    int[] pixelCoordinates = getPixelCoordinates(x, y, width, height);
-                    int nx = pixelCoordinates[0];
-                    int ny = pixelCoordinates[1];
-
-                    logger.debug("Преобразованные пиксельные координаты: x = {}, y = {}", nx, ny);
-
-                    histogram.addPoint(nx, ny, transformation.getColor());
-                }
+            if (isPointInView(x, y)) {
+                int[] pixelCoordinates = getPixelCoordinates(x, y, width, height);
+                histogram.addPoint(pixelCoordinates[0], pixelCoordinates[1], transformation.getColor());
             }
         }
 
-        logger.info("Рендер завершен");
+        logger.info("Рендеринг завершен");
 
         return histogram;
     }
 
-    private void findBounds() {
-        double x = 0, y = 0;
-        double maxX = Double.MIN_VALUE;
+    private void calculateBounds() {
+        logger.info("Вычисление границ фрактала ({} итераций)...", BOUNDS_ITERATIONS);
+
+        double x = START_X_POSITION, y = START_Y_POSITION;
         double minX = Double.MAX_VALUE;
-        double maxY = Double.MIN_VALUE;
+        double maxX = -Double.MAX_VALUE;
         double minY = Double.MAX_VALUE;
+        double maxY = -Double.MAX_VALUE;
 
-        for (long iteration = 0; iteration < WARMUP_ITERATIONS; iteration++) {
+        for (int i = 0; i < BOUNDS_ITERATIONS; i++) {
             Transformation transformation = getRandomTransformation();
-
             double[] nextPoint = transformation.apply(x, y);
             x = nextPoint[0];
             y = nextPoint[1];
 
-            minX = Math.min(x, minX);
-            maxX = Math.max(x, maxX);
-            minY = Math.min(y, minY);
-            maxY = Math.max(y, maxY);
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
         }
 
-        double[] bounds =  addSpace(minX, minY, maxX, maxY);
+        double[] bounds = addSpace(minX, minY, maxX, maxY);
+        viewMinX = bounds[0];
+        viewMinY = bounds[1];
+        viewMaxX = bounds[2];
+        viewMaxY = bounds[3];
 
-        VIEW_MIN_X = bounds[0];
-        VIEW_MIN_Y = bounds[1];
-        VIEW_MAX_X = bounds[2];
-        VIEW_MAX_Y = bounds[3];
+        logger.debug("Найденные границы: minX={}, maxX={}, minY={}, maxY={}",
+            minX, maxX, minY, maxY);
+        logger.info("Границы с отступами: minX={}, maxX={}, minY={}, maxY={}",
+            viewMinX, viewMaxX, viewMinY, viewMaxY);
+    }
+
+    private boolean isPointInView(double x, double y) {
+        return x > viewMinX && x < viewMaxX && y > viewMinY && y < viewMaxY;
+    }
+
+    private int[] getPixelCoordinates(double x, double y, int width, int height) {
+        double normalizedX = (x - viewMinX) / (viewMaxX - viewMinX);
+        double normalizedY = (viewMaxY - y) / (viewMaxY - viewMinY);
+
+        int nx = (int) Math.floor(normalizedX * width);
+        int ny = (int) Math.floor(normalizedY * height);
+
+        nx = Math.max(0, Math.min(width - 1, nx));
+        ny = Math.max(0, Math.min(height - 1, ny));
+
+        return new int[]{nx, ny};
     }
 
     private double[] addSpace(double minX, double minY, double maxX, double maxY) {
         double width = maxX - minX;
         double height = maxY - minY;
 
-        double paddingX = width * 0.1;
-        double paddingY = height * 0.1;
+        double paddingX = Math.max(width * 0.1, 0.0001);
+        double paddingY = Math.max(height * 0.1, 0.0001);
 
         double viewMinX = minX - paddingX;
         double viewMaxX = maxX + paddingX;
@@ -121,47 +149,26 @@ public class RenderEngine {
         return new double[]{viewMinX, viewMinY, viewMaxX, viewMaxY};
     }
 
-    private int[] getPixelCoordinates(double x, double y, int width, int height) {
-        double normalizedX = (x - VIEW_MIN_X) / (VIEW_MAX_X - VIEW_MIN_X);
-        double normalizedY = 1 - (y - VIEW_MIN_Y) / (VIEW_MAX_Y - VIEW_MIN_Y);
-
-        int nx = (int) (normalizedX * (width - 1));
-        int ny = (int) (normalizedY * (height - 1));
-
-        nx = Math.max(0, Math.min(width - 1, nx));
-        ny = Math.max(0, Math.min(height - 1, ny));
-
-        return new int[]{nx, ny};
-    }
-
-    private double[] getStartCoordinates() {
-        double x = random.nextDouble() * 2 - 1;
-        double y = random.nextDouble() * 2 - 1;
-
-        return new double[]{x, y};
-    }
-
     private Transformation getRandomTransformation() {
         double maxScale = scaleWeights.lastKey();
         double randomScale = random.nextDouble() * maxScale;
-
         Map.Entry<Double, Transformation> entry = scaleWeights.ceilingEntry(randomScale);
-
         return entry.getValue();
     }
+
     private static TreeMap<Double, Transformation> getScaleWeights(List<Transformation> transformations) {
-        logger.info("Генерация шкалы весов трансформаций");
+        logger.info("Генерация шкалы весов для {} преобразований", transformations.size());
+
         TreeMap<Double, Transformation> scale = new TreeMap<>();
         double total = 0;
+
         for (Transformation transformation : transformations) {
-            total += transformation.getWeight();
+            double weight = transformation.getWeight();
+            total += weight;
             scale.put(total, transformation);
-            logger.debug("Порог для трансформации {}: {}", transformation.getClass(), total);
         }
 
-        logger.debug("Сумма весов: {}", total);
-
-
+        logger.info("Сумма весов преобразований: {}", total);
         return scale;
     }
 }
