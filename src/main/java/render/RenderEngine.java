@@ -4,6 +4,7 @@ import model.Histogram;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import render.transformation.Transformation;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -14,6 +15,7 @@ public class RenderEngine {
 
     private final List<Transformation> transformations;
     private final Random random;
+    private final long seed;
     private final TreeMap<Double, Transformation> scaleWeights;
 
     private double viewMinX;
@@ -28,60 +30,86 @@ public class RenderEngine {
     private static final double START_X_POSITION = 0;
     private static final double START_Y_POSITION = 0;
 
-    private RenderEngine(List<Transformation> transformations, Random random, TreeMap<Double, Transformation> scaleWeights) {
+    private RenderEngine(List<Transformation> transformations, Random random, long seed, TreeMap<Double, Transformation> scaleWeights) {
         this.transformations = transformations;
         this.random = random;
+        this.seed = seed;
         this.scaleWeights = scaleWeights;
     }
 
     public static RenderEngine create(List<Transformation> transformations, long seed) {
         logger.info("Создание RenderEngine с seed = {}", seed);
         TreeMap<Double, Transformation> scaleWeights = getScaleWeights(transformations);
-        RenderEngine engine = new RenderEngine(transformations, new Random(seed), scaleWeights);
+        RenderEngine engine = new RenderEngine(transformations, new Random(seed), seed, scaleWeights);
         engine.calculateBounds();
         return engine;
     }
 
-    public Histogram render(int width, int height, long iterationsCount) {
-        logger.info("Начало рендеринга: {}x{}, {} итераций", width, height, iterationsCount);
+    public Histogram render(int width, int height, long iterationsCount, int threadsCount) throws InterruptedException {
+        logger.info("Начало рендеринга: {}x{}, {} итераций, {} потоков", width, height, iterationsCount, threadsCount);
 
         Histogram histogram = new Histogram(width, height);
 
-        double x = START_X_POSITION;
-        double y = START_Y_POSITION;
+        long iterationsCountForThread = iterationsCount / threadsCount;
 
+        List<Thread> threads = createThreads(threadsCount, histogram, iterationsCountForThread);
+
+        threads.forEach(Thread::start);
+
+        for (Thread thread : threads) {
+            thread.join();
+        }
+
+        return histogram;
+    }
+
+    private List<Thread> createThreads(int threadsCount, Histogram histogram, long iterationsCount) {
+        List<Thread> threads = new ArrayList<>(threadsCount);
+        for (int i = 0; i < threadsCount; i++) {
+            threads.add(new Thread(() -> {
+                Random currentRandom = new Random(seed);
+
+                double[] startPoint = getStartCoordinates(currentRandom);
+                double[] warmedPoint = warmup(startPoint[0], startPoint[1], currentRandom);
+
+                render(histogram, iterationsCount, warmedPoint[0], warmedPoint[1], currentRandom);
+            }));
+        }
+
+        return threads;
+    }
+
+    private double[] warmup(double x, double y, Random currentRandom) {
         logger.info("Прогрев ({} итераций)...", WARMUP_ITERATIONS);
         for (int i = 0; i < WARMUP_ITERATIONS; i++) {
-            Transformation transformation = getRandomTransformation();
+            Transformation transformation = getRandomTransformation(currentRandom);
             double[] nextPoint = transformation.apply(x, y);
             x = nextPoint[0];
             y = nextPoint[1];
         }
 
-        logger.info("Рендеринг...");
+        return new double[]{x, y};
+    }
 
+    private void render(Histogram histogram, long iterationsCount, double x, double y, Random currentRandom) {
+        int width = histogram.getWidth();
+        int height = histogram.getHeight();
+        logger.info("Рендеринг начат для потока {}", Thread.currentThread());
 
         for (long iteration = 0; iteration < iterationsCount; iteration++) {
-            if (iteration > 0 && iteration % LOG_INTERVAL == 0) {
-                long progress = (long) ((double) iteration / iterationsCount * 100);
-                logger.info("Прогресс: {}/{} = {}%)",
-                    iteration, iterationsCount, progress);
-            }
-
-            Transformation transformation = getRandomTransformation();
+            Transformation transformation = getRandomTransformation(currentRandom);
             double[] nextPoint = transformation.apply(x, y);
             x = nextPoint[0];
             y = nextPoint[1];
 
             if (isPointInView(x, y)) {
                 int[] pixelCoordinates = getPixelCoordinates(x, y, width, height);
+                logger.debug("Поток {} собирается зайти в addPoint", Thread.currentThread());
                 histogram.addPoint(pixelCoordinates[0], pixelCoordinates[1], transformation.getColor());
             }
         }
 
-        logger.info("Рендеринг завершен");
-
-        return histogram;
+        logger.info("Рендеринг завершен для потока {}", Thread.currentThread());
     }
 
     private void calculateBounds() {
@@ -94,7 +122,7 @@ public class RenderEngine {
         double maxY = -Double.MAX_VALUE;
 
         for (int i = 0; i < BOUNDS_ITERATIONS; i++) {
-            Transformation transformation = getRandomTransformation();
+            Transformation transformation = getRandomTransformation(random);
             double[] nextPoint = transformation.apply(x, y);
             x = nextPoint[0];
             y = nextPoint[1];
@@ -149,9 +177,9 @@ public class RenderEngine {
         return new double[]{viewMinX, viewMinY, viewMaxX, viewMaxY};
     }
 
-    private Transformation getRandomTransformation() {
+    private Transformation getRandomTransformation(Random currentRandom) {
         double maxScale = scaleWeights.lastKey();
-        double randomScale = random.nextDouble() * maxScale;
+        double randomScale = currentRandom.nextDouble() * maxScale;
         Map.Entry<Double, Transformation> entry = scaleWeights.ceilingEntry(randomScale);
         return entry.getValue();
     }
@@ -170,5 +198,12 @@ public class RenderEngine {
 
         logger.info("Сумма весов преобразований: {}", total);
         return scale;
+    }
+
+    private double[] getStartCoordinates(Random currentRandom) {
+        double x = currentRandom.nextDouble() * 2 - 1;
+        double y = currentRandom.nextDouble() * 2 - 1;
+
+        return new double[]{x, y};
     }
 }
