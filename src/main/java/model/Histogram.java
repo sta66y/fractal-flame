@@ -45,8 +45,8 @@ public class Histogram {
         int index = y * width + x;
 
         greenSum.addAndGet(index, color.getGreen());
-        redSum.addAndGet(index, color.getGreen());
-        blueSum.addAndGet(index, color.getGreen());
+        redSum.addAndGet(index, color.getRed());
+        blueSum.addAndGet(index, color.getBlue());
 
         hitCount.incrementAndGet(index);
     }
