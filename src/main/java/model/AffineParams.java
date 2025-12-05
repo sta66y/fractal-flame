@@ -29,15 +29,18 @@ public class AffineParams {
     }
 
     private void generateAffineParams(Random random) {
-        a = random.nextDouble(-0.5, 0.5);
-        e = random.nextDouble(-0.5, 0.5);
-        b = random.nextDouble(-0.3, 0.3);
-        d = random.nextDouble(-0.3, 0.3);
-        c = random.nextDouble(-0.5, 0.5);
-        f = random.nextDouble(-0.5, 0.5);
+        do {
+            a = random.nextDouble(-0.8, 0.8);
+            b = random.nextDouble(-0.8, 0.8);
+            c = random.nextDouble(-0.8, 0.8);
+            d = random.nextDouble(-0.8, 0.8);
 
-        logger.debug("Сгенерированые аффинные параметры: a = {}, b = {}, c = {}, d = {}, e = {}, f = {}",
-            a, b, c, d, e, f);
+            double det = Math.abs(a*d - b*c);
+            if (det > 0 && det < 0.5) break;
+        } while (true);
+
+        e = random.nextDouble(-1.0, 1.0);
+        f = random.nextDouble(-1.0, 1.0);
     }
 
     public double getF() {
