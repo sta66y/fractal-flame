@@ -1,14 +1,15 @@
 package image;
 
 import model.Histogram;
+import java.util.concurrent.atomic.AtomicLongArray;
 
 public class Normalizer {
     public double[][] normalize(Histogram histogram) {
         int size = histogram.getSize();
 
-        long[] red = histogram.getRedSum();
-        long[] green = histogram.getGreenSum();
-        long[] blue = histogram.getBlueSum();
+        AtomicLongArray red = histogram.getRedSum();
+        AtomicLongArray green = histogram.getGreenSum();
+        AtomicLongArray blue = histogram.getBlueSum();
 
         double[] normalizedRed = new double[size];
         double[] normalizedGreen = new double[size];
@@ -17,9 +18,9 @@ public class Normalizer {
         long maxColor = histogram.getMaxColor();
 
         for (int i = 0; i < size; i++) {
-            normalizedRed[i] = (double) red[i] / maxColor;
-            normalizedGreen[i] = (double) green[i] / maxColor;
-            normalizedBlue[i] = (double) blue[i] / maxColor;
+            normalizedRed[i] = (double) red.get(i) / maxColor;
+            normalizedGreen[i] = (double) green.get(i) / maxColor;
+            normalizedBlue[i] = (double) blue.get(i) / maxColor;
         }
 
         return new double[][] {normalizedRed, normalizedGreen, normalizedBlue};
