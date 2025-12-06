@@ -3,10 +3,8 @@ package model;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import java.awt.Color;
-import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicIntegerArray;
 import java.util.concurrent.atomic.AtomicLongArray;
-import java.util.stream.Stream;
 
 public class Histogram {
     private static final Logger logger = LogManager.getLogger(Histogram.class);
