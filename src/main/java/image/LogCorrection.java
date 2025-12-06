@@ -8,7 +8,6 @@ public class LogCorrection {
     private static final Logger logger = LogManager.getLogger(LogCorrection.class);
 
     public double[][] apply(Histogram histogram, double[][] normalized) {
-        logger.info("Подсчет максимального количества попаданий в одну точку");
         int maxHitCount = histogram.getMaxHitCount();
         int size = histogram.getSize();
 
