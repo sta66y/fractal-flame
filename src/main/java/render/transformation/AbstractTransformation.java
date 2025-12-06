@@ -23,18 +23,4 @@ public abstract class AbstractTransformation implements Transformation{
     public Color getColor() {
         return color;
     }
-
-    // необходимы для того, чтобы в множестве трансформаций была только одна трансформация одного типа
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null) return false;
-
-        return this.getClass() == o.getClass();
-    }
-
-    @Override
-    public int hashCode() {
-        return this.getClass().hashCode();
-    }
 }
