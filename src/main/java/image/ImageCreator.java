@@ -31,11 +31,6 @@ public class ImageCreator {
                 green = clamp(green, 0, 255);
                 blue = clamp(blue, 0, 255);
 
-                if (Double.isNaN(normalizedRed[index]) ||
-                    Double.isInfinite(normalizedRed[index])) {
-                    red = 0;
-                }
-
                 int rgb = (red << 16) | (green << 8) | blue;
                 image.setRGB(x, y, rgb);
             }
