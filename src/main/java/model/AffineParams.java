@@ -43,7 +43,7 @@ public class AffineParams {
     }
 
     private static double[] generateAffineParams(Random random) {
-        double[] params = new double[5];
+        double[] params = new double[6];
         do {
             params[0] = random.nextDouble(-0.8, 0.8);
             params[1] = random.nextDouble(-0.8, 0.8);
