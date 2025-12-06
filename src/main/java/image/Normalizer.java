@@ -16,6 +16,7 @@ public class Normalizer {
         double[] normalizedBlue = new double[size];
 
         long maxColor = histogram.getMaxColor();
+        if (maxColor == 0) maxColor = 1;
 
         for (int i = 0; i < size; i++) {
             normalizedRed[i] = (double) red.get(i) / maxColor;
