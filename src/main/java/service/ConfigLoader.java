@@ -1,5 +1,6 @@
 package service;
 
+import model.TransformationConfig;
 import reader.JsonReader;
 import model.AffineParams;
 import model.AppConfig;
@@ -16,11 +17,11 @@ public class ConfigLoader {
         Path output,
         int threads,
         List<AffineParams> affineParams,
-        List<String> transformationStrings
+        List<TransformationConfig> transformationConfigs
     ) throws Exception {
 
         if (configPath == null) {
-            return new AppConfig(width, height, seed, iterationCount, output, threads, affineParams, transformationStrings);
+            return new AppConfig(width, height, seed, iterationCount, output, threads, affineParams, transformationConfigs);
         }
 
         Config json = JsonReader.readJson(configPath);
@@ -33,7 +34,7 @@ public class ConfigLoader {
             json.getOutputPath(),
             json.getThreads(),
             affineParams != null ? affineParams : json.getAffineParams(),
-            transformationStrings != null ? transformationStrings : json.getTransformations()
+            transformationConfigs != null ? transformationConfigs : json.getTransformations()
         );
     }
 }

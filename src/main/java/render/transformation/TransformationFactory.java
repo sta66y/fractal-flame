@@ -2,6 +2,7 @@ package render.transformation;
 
 import model.AffineParams;
 import model.AppConfig;
+import model.TransformationConfig;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import java.awt.Color;
@@ -47,17 +48,16 @@ public class TransformationFactory {
     }
 
     public static List<Transformation> build(AppConfig config) throws IOException {
-        if (config.transformationStrings() == null || config.transformationStrings().isEmpty())
+        if (config.transformationConfigs() == null)
             throw new IOException("Не выбраны трансформации");
 
         List<Transformation> list = new ArrayList<>();
 
-        for (int i = 0; i < config.transformationStrings().size(); i++) {
-            String str = config.transformationStrings().get(i);
+        for (int i = 0; i < config.transformationConfigs().size(); i++) {
+            TransformationConfig transformationConfig = config.transformationConfigs().get(i);
 
-            String[] parts = str.split(":");
-            String name = parts[0];
-            double weight = Double.parseDouble(parts[1]);
+            String name = transformationConfig.name();
+            double weight = transformationConfig.weight();
 
             AffineParams params = getAffine(config, i);
 

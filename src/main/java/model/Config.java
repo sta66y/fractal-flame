@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import render.transformation.Transformation;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.Set;
 
 public class Config {
     @JsonProperty(required = true)
@@ -18,7 +17,7 @@ public class Config {
     @JsonProperty(required = true)
     private double seed;
     @JsonProperty(value = "functions", required = true)
-    private List<String> transformations;
+    private List<TransformationConfig> transformations;
     @JsonProperty(value = "affine_params", required = true)
     private List<AffineParams> affineParams;
 
@@ -45,11 +44,11 @@ public class Config {
         this.affineParams = affineParams;
     }
 
-    public List<String> getTransformations() {
+    public List<TransformationConfig> getTransformations() {
         return transformations;
     }
 
-    public void setTransformations(List<String> transformations) {
+    public void setTransformations(List<TransformationConfig> transformations) {
         this.transformations = transformations;
     }
 }

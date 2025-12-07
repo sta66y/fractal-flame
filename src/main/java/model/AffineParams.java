@@ -1,5 +1,7 @@
 package model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import java.util.Objects;
@@ -15,7 +17,15 @@ public class AffineParams {
     private final double e;
     private final double f;
 
-    private AffineParams(double a, double b, double c, double d, double e, double f) {
+    @JsonCreator
+    public AffineParams(
+        @JsonProperty("a") double a,
+        @JsonProperty("b") double b,
+        @JsonProperty("c") double c,
+        @JsonProperty("d") double d,
+        @JsonProperty("e") double e,
+        @JsonProperty("f") double f
+    ) {
         this.a = a;
         this.b = b;
         this.c = c;
