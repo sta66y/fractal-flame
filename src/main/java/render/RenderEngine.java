@@ -10,13 +10,11 @@ import java.util.Random;
 public class RenderEngine {
     private static final Logger logger = LogManager.getLogger(RenderEngine.class);
 
-    private final List<Transformation> transformations;
     private final long seed;
     private final TransformationSelector transformationSelector;
     private final BoundsCalculator boundsCalculator;
 
     public RenderEngine(List<Transformation> transformations, long seed) {
-        this.transformations = transformations;
         this.seed = seed;
         transformationSelector = new TransformationSelector(transformations);
         boundsCalculator = new BoundsCalculator(transformationSelector, new Random(seed));

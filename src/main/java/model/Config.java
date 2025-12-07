@@ -18,9 +18,9 @@ public class Config {
     @JsonProperty(required = true)
     private double seed;
     @JsonProperty(value = "functions", required = true)
-    private Set<Transformation> transformations;
+    private List<String> transformations;
     @JsonProperty(value = "affine_params", required = true)
-    private AffineParams affineParams;
+    private List<AffineParams> affineParams;
 
     public Size getSize() { return size; }
     public void setSize(Size size) { this.size = size; }
@@ -37,9 +37,19 @@ public class Config {
     public double getSeed() { return seed; }
     public void setSeed(double seed) { this.seed = seed; }
 
-    public Set<Transformation> getTransformations() { return transformations; }
-    public void setTransformations(Set<Transformation> transformations) { this.transformations = transformations; }
+    public List<AffineParams> getAffineParams() {
+        return affineParams;
+    }
 
-    public AffineParams getAffineParams() { return affineParams; }
-    public void setAffineParams(AffineParams affineParams) { this.affineParams = affineParams; }
+    public void setAffineParams(List<AffineParams> affineParams) {
+        this.affineParams = affineParams;
+    }
+
+    public List<String> getTransformations() {
+        return transformations;
+    }
+
+    public void setTransformations(List<String> transformations) {
+        this.transformations = transformations;
+    }
 }

@@ -2,27 +2,22 @@ package academy;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.Callable;
 import cli.converter.AffineParamsConverter;
-import image.ImageCreator;
-import image.LogCorrection;
-import io.ImageWriter;
 import model.AffineParams;
-import model.Config;
+import model.AppConfig;
 import model.Histogram;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
-import io.JsonReader;
 import render.RenderEngine;
 import render.transformation.Transformation;
 import render.transformation.TransformationFactory;
+import service.ConfigLoader;
+import service.ImageService;
 
 @Command(name = "Генератор фрактального пламени", version = "1.0", mixinStandardHelpOptions = true)
 public class Application implements Callable<Integer> {
@@ -73,10 +68,11 @@ public class Application implements Callable<Integer> {
 
     @Option(
         names = {"-ap", "--affine-params"},
-        description = "Конфигурация аффинных преобразований, строка формата <a>,<b>,<c>,<d>,<e>,<f>",
+        description = "Конфигурация аффинных преобразований, строка формата <a>,<b>,<c>,<d>,<e>,<f>:<a>,<b>,<c>,<d>,<e>,<f>..." +
+            "Если указать только 6 параметров - применятся для каждой функции.",
         converter = AffineParamsConverter.class
     )
-    private AffineParams affineParams;
+    private List<AffineParams> affineParams;
 
     @Option(
         names = {"-f", "--functions"},
@@ -84,7 +80,6 @@ public class Application implements Callable<Integer> {
         split = ","
     )
     private List<String> transformationStrings;
-    private List<Transformation> transformations;
 
     @Option(
         names = {"--config"},
@@ -96,79 +91,32 @@ public class Application implements Callable<Integer> {
     @Override
     public Integer call() {
         try {
-            if (configPath != null) {
-                readFromConfig(output);
-            }
+            AppConfig config = ConfigLoader.mergeWithCli(
+                configPath,
+                width,
+                height,
+                seed,
+                iterationCount,
+                output,
+                threadCount,
+                affineParams,
+                transformationStrings
+            );
 
-            transformations = setTransformations();
+            List<Transformation> transformations = TransformationFactory.build(config);
 
-            showConfiguration();
+            RenderEngine renderEngine = new RenderEngine(transformations, (long) seed);//TODO
+            Histogram histogram = renderEngine.render(width, height, iterationCount, threadCount);
 
-            RenderEngine renderEngine = RenderEngine.create(transformations, (long) seed);
-            Histogram histogram = renderEngine.render(width, height, iterationCount);
-
-            Path path = Path.of("asd");
-            ImageCreator imageCreator = new ImageCreator();
-            ImageWriter imageWriter = new ImageWriter();
-
-            imageWriter.writeImage(imageCreator.createImage(histogram), path);
-
-
-            LogCorrection.applyLogCorrection(histogram);
-
-            imageWriter.writeImage(imageCreator.createImage(histogram), output);
-
+            new ImageService().save(histogram, config);
 
             return 0;
         } catch (IOException e) {
             logger.fatal(e);
             return 2;
+        } catch (Exception e) {
+            throw new RuntimeException(e); //TODO пересмотреть исключения
         }
-    }
-
-    private List<Transformation> setTransformations() throws IOException {
-        logger.info("Преобразование трансформаций");
-        List<Transformation> transformations = new ArrayList<>();
-        for (String s : transformationStrings) {
-            String[] parts = s.split(":");
-            String name = parts[0];
-            double weight = Double.parseDouble(parts[1]);
-
-            transformations.add(TransformationFactory.createTransformation(name, weight, affineParams));
-        }
-
-        if (transformations.isEmpty())
-            throw new IOException("Не выбраны трансформации");
-
-        return transformations;
-    }
-
-    private void showConfiguration() {
-        logger.info("Выбранная конфигурация:");
-        logger.info("Размеры изображения: {} на {}", width, height);
-        logger.info("Ключ генерации: {}", seed);
-        logger.info("Количество итераций: {}", iterationCount);
-        logger.info("Путь для сохранения изображения: {}", output);
-        logger.info("Количество потоков: {}", threadCount);
-
-        if (affineParams == null) logger.info("Аффинные параметры будут выбираться рандомно");
-        else logger.info("Аффинные параметры: {}", affineParams);
-
-        logger.info("Трансформации: ");
-        transformations.forEach(t -> logger.info("{} : {} : {}", t.getClass(), t.getWeight(), t.getColor()));
-    }
-
-    private void readFromConfig(Path output) throws IOException {
-        logger.info("Чтение конфигурации из {}", configPath);
-        Config config = JsonReader.readJson(output);
-        height = config.getSize().height();
-        width = config.getSize().width();
-        seed = config.getSeed();
-        iterationCount = config.getIterationCount();
-        output = config.getOutputPath();
-        threadCount = config.getThreads();
-        affineParams = config.getAffineParams();
-        //transformations = config.getTransformations();//TODO
     }
 
     public static void main(String[] args) {

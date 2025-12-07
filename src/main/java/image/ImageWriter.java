@@ -1,6 +1,5 @@
-package io;
+package image;
 
-import image.ImageCreator;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import javax.imageio.ImageIO;
