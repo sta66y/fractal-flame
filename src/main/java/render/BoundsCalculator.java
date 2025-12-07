@@ -13,6 +13,7 @@ public class BoundsCalculator {
 
     private static final double START_X_POSITION = 0;
     private static final double START_Y_POSITION = 0;
+    private static final double PADDING_PERCENT = 0.05;
 
     private static final int BOUNDS_ITERATIONS = 10000;
 
@@ -25,8 +26,8 @@ public class BoundsCalculator {
         double width = maxX - minX;
         double height = maxY - minY;
 
-        double paddingX = Math.max(width * 0.05, 0.0001);
-        double paddingY = Math.max(height * 0.05, 0.0001);
+        double paddingX = Math.max(width * PADDING_PERCENT, 0.0001);
+        double paddingY = Math.max(height * PADDING_PERCENT, 0.0001);
 
         double viewMinX = minX - paddingX;
         double viewMaxX = maxX + paddingX;

@@ -11,5 +11,5 @@ public record AppConfig(
     Path outputPath,
     int threadCount,
     List<AffineParams> affineParams,
-    List<String> transformationStrings
+    List<TransformationConfig> transformationConfigs
 ) {}
