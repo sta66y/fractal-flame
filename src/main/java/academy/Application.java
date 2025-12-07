@@ -5,9 +5,11 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.Callable;
 import cli.converter.AffineParamsConverter;
+import cli.converter.TransformationConfigConverter;
 import model.AffineParams;
 import model.AppConfig;
 import model.Histogram;
+import model.TransformationConfig;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import picocli.CommandLine;
@@ -77,9 +79,9 @@ public class Application implements Callable<Integer> {
     @Option(
         names = {"-f", "--functions"},
         description = "Конфигурация применяемых методов трансформации формата <функция_N>:<вес_функции>,<функция_N>:<вес_функции>",
-        split = ","
+        converter = TransformationConfigConverter.class
     )
-    private List<String> transformationStrings;
+    private List<TransformationConfig> transformationConfigs;
 
     @Option(
         names = {"--config"},
@@ -100,7 +102,7 @@ public class Application implements Callable<Integer> {
                 output,
                 threadCount,
                 affineParams,
-                transformationStrings
+                transformationConfigs
             );
 
             List<Transformation> transformations = TransformationFactory.build(config);
