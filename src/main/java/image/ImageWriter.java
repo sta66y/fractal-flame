@@ -14,7 +14,7 @@ public class ImageWriter {
         try {
             logger.info("Запись изображения");
             ImageIO.write(image, "png", path.toFile());
-        } catch (IOException e) {
+        } catch (IOException _) {
             throw new IOException("Не удалось сохранить изображение в файл");
         }
     }

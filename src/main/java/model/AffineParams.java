@@ -61,7 +61,7 @@ public class AffineParams {
             params[3] = random.nextDouble(-0.8, 0.8);
 
             double det = Math.abs(params[0]*params[3] - params[1]*params[2]);
-            if (det > 0 && det < 0.5) break;
+            if (det > 0 && det < 0.05) break;
         } while (true);
 
         params[4] = random.nextDouble(-1.0, 1.0);

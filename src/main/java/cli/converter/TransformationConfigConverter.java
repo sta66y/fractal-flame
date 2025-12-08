@@ -1,6 +1,5 @@
 package cli.converter;
 
-import model.AffineParams;
 import model.TransformationConfig;
 import picocli.CommandLine.ITypeConverter;
 import java.util.ArrayList;

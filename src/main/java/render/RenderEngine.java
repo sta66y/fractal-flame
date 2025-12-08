@@ -1,5 +1,6 @@
 package render;
 
+import model.AppConfig;
 import model.Histogram;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -20,17 +21,18 @@ public class RenderEngine {
         boundsCalculator = new BoundsCalculator(transformationSelector, new Random(seed));
     }
 
-    public Histogram render(int width, int height, long iterationsCount, int threadsCount) throws InterruptedException {
-        logger.info("Начало рендеринга: {}x{}, {} итераций, {} потоков", width, height, iterationsCount, threadsCount);
+    public Histogram render(AppConfig config) throws InterruptedException {
+        logger.info("Начало рендеринга: {}x{}, {} итераций, {} потоков", config.width(),
+            config.height(), config.iterationCount(), config.threadCount());
 
         double[] bounds = boundsCalculator.calculateBounds();
 
         ViewMapper viewMapper = new ViewMapper(bounds[0], bounds[1], bounds[2], bounds[3]);
         FractalRenderer fractalRenderer = new FractalRenderer(transformationSelector, viewMapper, seed);
 
-        Histogram histogram = new Histogram(width, height);
+        Histogram histogram = new Histogram(config.width(), config.height());
 
-        List<Thread> threads = fractalRenderer.createThreads(histogram, iterationsCount, threadsCount);
+        List<Thread> threads = fractalRenderer.createThreads(histogram, config.iterationCount(), config.threadCount());
 
         startThreads(threads);
         joinThreads(threads);

@@ -27,9 +27,9 @@ public class ImageCreator {
                 int green = (int) Math.round(greenDouble);
                 int blue = (int) Math.round(blueDouble);
 
-                red = clamp(red, 0, 255);
-                green = clamp(green, 0, 255);
-                blue = clamp(blue, 0, 255);
+                red   = Math.clamp(red,   0, 255);
+                green = Math.clamp(green, 0, 255);
+                blue  = Math.clamp(blue,  0, 255);
 
                 int rgb = (red << 16) | (green << 8) | blue;
                 image.setRGB(x, y, rgb);
@@ -38,11 +38,5 @@ public class ImageCreator {
 
         logger.info("Изображение создано");
         return image;
-    }
-
-    private int clamp(int value, int min, int max) {
-        if (value < min) return min;
-        if (value > max) return max;
-        return value;
     }
 }

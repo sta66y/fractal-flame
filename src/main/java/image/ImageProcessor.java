@@ -22,8 +22,6 @@ public class ImageProcessor {
     public double[][] correctImage(Histogram histogram) {
         double[][] normalized = normalizer.normalize(histogram);
         double[][] logCorrected = logCorrection.apply(histogram, normalized);
-        double[][] gammaCorrected = gammaCorrection.apply(histogram, logCorrected);
-
-        return gammaCorrected;
+        return gammaCorrection.apply(histogram, logCorrected);
     }
 }

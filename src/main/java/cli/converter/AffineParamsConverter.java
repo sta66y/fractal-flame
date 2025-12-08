@@ -7,7 +7,7 @@ import java.util.List;
 
 public class AffineParamsConverter implements ITypeConverter<List<AffineParams>> {
     @Override
-    public List<AffineParams> convert(String s) throws Exception {
+    public List<AffineParams> convert(String s) {
         List<AffineParams> affineParams = new ArrayList<>();
 
         String[] parts = s.split(":");
@@ -15,7 +15,7 @@ public class AffineParamsConverter implements ITypeConverter<List<AffineParams>>
             String[] affine = part.split(",");
 
             if (affine.length != 6)
-                throw new Exception("Количество параметров в одном из блоков не равно 6");
+                throw new IllegalArgumentException("Количество параметров в одном из блоков не равно 6");
 
             double a = Double.parseDouble(affine[0]);
             double b = Double.parseDouble(affine[1]);

@@ -20,7 +20,7 @@ public class LogCorrection {
             int hitCount = histogram.getHitCount(i);
 
             if (hitCount > 0) {
-                double logFactor = Math.log(1 + hitCount) / Math.log(1 + maxHitCount);
+                double logFactor = Math.log(1.0 + hitCount) / Math.log(1.0 + maxHitCount);
 
                 normalizedRed[i] = normalizedRed[i] * logFactor;
                 normalizedGreen[i] = normalizedGreen[i] * logFactor;

@@ -25,8 +25,8 @@ public class ViewMapper {
         int nx = (int) Math.floor(normalizedX * width);
         int ny = (int) Math.floor(normalizedY * height);
 
-        nx = Math.max(0, Math.min(width - 1, nx));
-        ny = Math.max(0, Math.min(height - 1, ny));
+        nx = Math.clamp(nx, 0, width - 1);
+        ny = Math.clamp(ny, 0, height - 1);
 
         return new int[]{nx, ny};
     }

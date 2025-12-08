@@ -8,7 +8,7 @@ public abstract class AbstractTransformation implements Transformation{
     protected final Color color;
     protected final AffineTransformation affineTransformation;
 
-    public AbstractTransformation(double weight, Color color, AffineTransformation affineTransformation) {
+    protected AbstractTransformation(double weight, Color color, AffineTransformation affineTransformation) {
         this.weight = weight;
         this.color = color;
         this.affineTransformation = affineTransformation;

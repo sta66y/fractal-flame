@@ -20,27 +20,32 @@ public class TransformationFactory {
         return switch (name) {
             case "heart" -> new HeartTransformation(
                 weight,
-                Color.RED,
+                Color.decode("#A2231D"),
                 affine
             );
             case "polar" -> new PolarTransformation(
                 weight,
-                Color.BLUE,
+                Color.decode("#7FC7FF"),
                 affine
             );
             case "horseshoe" -> new HorseshoeTransformation(
                 weight,
-                Color.YELLOW,
+                Color.decode("#FFFF99"),
                 affine
             );
             case "linear" -> new LinearTransformation(
                 weight,
-                Color.GREEN,
+                Color.decode("#465945"),
                 affine
             );
             case "sinusoidal" -> new SinusoidalTransformation(
                 weight,
-                Color.MAGENTA,
+                Color.decode("#FFDE5A"),
+                affine
+            );
+            case "swirl" -> new SwirlTransformation(
+                weight,
+                Color.white,
                 affine
             );
             default -> throw new IllegalStateException("Unexpected value: " + name);

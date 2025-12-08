@@ -24,7 +24,7 @@ import service.ImageService;
 @Command(name = "Генератор фрактального пламени", version = "1.0", mixinStandardHelpOptions = true)
 public class Application implements Callable<Integer> {
 
-    private final static Logger logger = LogManager.getLogger(Application.class);
+    private static final Logger logger = LogManager.getLogger(Application.class);
 
     @Option(
         names = {"-w", "--width"},
@@ -108,7 +108,7 @@ public class Application implements Callable<Integer> {
             List<Transformation> transformations = TransformationFactory.build(config);
 
             RenderEngine renderEngine = new RenderEngine(transformations, (long) seed);//TODO
-            Histogram histogram = renderEngine.render(width, height, iterationCount, threadCount);
+            Histogram histogram = renderEngine.render(config);
 
             new ImageService().save(histogram, config);
 
