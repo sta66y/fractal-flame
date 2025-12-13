@@ -8,26 +8,36 @@ public class LogCorrection {
     private static final Logger logger = LogManager.getLogger(LogCorrection.class);
 
     public double[][] apply(Histogram histogram, double[][] normalized) {
-        int maxHitCount = histogram.getMaxHitCount();
         int size = histogram.getSize();
+        int maxHitCount = histogram.getMaxHitCount();
 
-        double[] normalizedRed = normalized[0];
-        double[] normalizedGreen = normalized[1];
-        double[] normalizedBlue = normalized[2];
+        double[] inR = normalized[0];
+        double[] inG = normalized[1];
+        double[] inB = normalized[2];
 
-        logger.info("Логарифмическая коррекция...");
+        double[] outR = new double[size];
+        double[] outG = new double[size];
+        double[] outB = new double[size];
+
+        logger.info("Логарифмическая коррекция");
+
+        double logDenominator = Math.log(1.0 + maxHitCount);
+
         for (int i = 0; i < size; i++) {
             int hitCount = histogram.getHitCount(i);
 
             if (hitCount > 0) {
-                double logFactor = Math.log(1.0 + hitCount) / Math.log(1.0 + maxHitCount);
-
-                normalizedRed[i] = normalizedRed[i] * logFactor;
-                normalizedGreen[i] = normalizedGreen[i] * logFactor;
-                normalizedBlue[i] = normalizedBlue[i] * logFactor;
+                double logFactor = Math.log(1.0 + hitCount) / logDenominator;
+                outR[i] = inR[i] * logFactor;
+                outG[i] = inG[i] * logFactor;
+                outB[i] = inB[i] * logFactor;
+            } else {
+                outR[i] = 0.0;
+                outG[i] = 0.0;
+                outB[i] = 0.0;
             }
         }
 
-        return new double[][] {normalizedRed, normalizedGreen, normalizedBlue};
+        return new double[][]{outR, outG, outB};
     }
 }
