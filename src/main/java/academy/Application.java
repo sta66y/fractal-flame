@@ -43,14 +43,14 @@ public class Application implements Callable<Integer> {
     @Option(
         names = {"--seed"},
         description = "Начальное значение генератора",
-        defaultValue = "5.1234"
+        defaultValue = "5"
     )
-    private double seed;
+    private long seed;
 
     @Option(
         names = {"-i", "-n", "--iteration-count"},
         description = "Количество итераций генерации",
-        defaultValue = "9211121"
+        defaultValue = "2500"
     )
     private long iterationCount;
 
@@ -89,6 +89,13 @@ public class Application implements Callable<Integer> {
     )
     private Path configPath;
 
+    @Option(
+        names = {"-g", "--gamma"},
+        description = "Гамма",
+        defaultValue = "2.2"
+    )
+    private double gamma;
+
 
     @Override
     public Integer call() {
@@ -102,15 +109,16 @@ public class Application implements Callable<Integer> {
                 output,
                 threadCount,
                 affineParams,
-                transformationConfigs
+                transformationConfigs,
+                gamma
             );
 
             List<Transformation> transformations = TransformationFactory.build(config);
 
-            RenderEngine renderEngine = new RenderEngine(transformations, (long) seed);//TODO
+            RenderEngine renderEngine = new RenderEngine(transformations, seed);
             Histogram histogram = renderEngine.render(config);
 
-            new ImageService().save(histogram, config);
+            new ImageService().save(histogram, config, gamma);
 
             return 0;
         } catch (IOException e) {

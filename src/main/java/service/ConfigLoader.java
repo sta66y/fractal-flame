@@ -17,11 +17,12 @@ public class ConfigLoader {
         Path output,
         int threads,
         List<AffineParams> affineParams,
-        List<TransformationConfig> transformationConfigs
+        List<TransformationConfig> transformationConfigs,
+        double gamma
     ) throws Exception {
 
         if (configPath == null) {
-            return new AppConfig(width, height, seed, iterationCount, output, threads, affineParams, transformationConfigs);
+            return new AppConfig(width, height, seed, iterationCount, output, threads, affineParams, transformationConfigs, gamma);
         }
 
         Config json = JsonReader.readJson(configPath);
@@ -34,7 +35,8 @@ public class ConfigLoader {
             json.getOutputPath(),
             json.getThreads(),
             affineParams != null ? affineParams : json.getAffineParams(),
-            transformationConfigs != null ? transformationConfigs : json.getTransformations()
+            transformationConfigs != null ? transformationConfigs : json.getTransformations(),
+            json.getGamma()
         );
     }
 }

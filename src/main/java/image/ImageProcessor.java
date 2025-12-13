@@ -13,10 +13,10 @@ public class ImageProcessor {
         this.gammaCorrection = gammaCorrection;
     }
 
-    public ImageProcessor() {
+    public ImageProcessor(double gamma) {
         this.normalizer = new Normalizer();
         this.logCorrection = new LogCorrection();
-        this.gammaCorrection = new GammaCorrection();
+        this.gammaCorrection = new GammaCorrection(gamma);
     }
 
     public double[][] correctImage(Histogram histogram) {

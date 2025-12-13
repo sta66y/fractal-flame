@@ -10,7 +10,7 @@ import static org.mockito.Mockito.when;
 
 public class GammaCorrectionTest {
 
-    private final GammaCorrection gammaCorrection = new GammaCorrection();
+    private final GammaCorrection gammaCorrection = new GammaCorrection(4);
 
     @Test
     @DisplayName("Должен корректно применять гамма-коррекцию к каждому каналу")
@@ -24,7 +24,7 @@ public class GammaCorrectionTest {
             {1.0, 0.0, 0.3}
         };
 
-        double[][] result = gammaCorrection.apply(histogram, input);
+        double[][] result = gammaCorrection.apply(input);
 
         assertEquals(Math.pow(0.0, 0.25), result[0][0], 1e-9);
         assertEquals(Math.pow(0.5, 0.25), result[0][1], 1e-9);
@@ -51,7 +51,7 @@ public class GammaCorrectionTest {
             {0.0, 1.0, 0.5}
         };
 
-        double[][] result = gammaCorrection.apply(histogram, input);
+        double[][] result = gammaCorrection.apply(input);
 
         assertEquals(0.0, result[0][0], 1e-9);
         assertEquals(1.0, result[0][1], 1e-9);
@@ -70,7 +70,7 @@ public class GammaCorrectionTest {
             {}
         };
 
-        double[][] result = gammaCorrection.apply(histogram, input);
+        double[][] result = gammaCorrection.apply(input);
 
         assertEquals(0, result[0].length);
         assertEquals(0, result[1].length);

@@ -1,8 +1,12 @@
 package image;
 
 public class GammaCorrection {
-    private static final double GAMMA = 2.2;
-    private static final double INV_GAMMA = 1.0 / GAMMA;
+
+    private final double invGamma;
+
+    public GammaCorrection(double gamma) {
+        invGamma = 1.0 / gamma;
+    }
 
     public double[][] apply(double[][] normalized) {
         double[] inR = normalized[0];
@@ -16,9 +20,9 @@ public class GammaCorrection {
         double[] outB = new double[size];
 
         for (int i = 0; i < size; i++) {
-            outR[i] = Math.pow(inR[i], INV_GAMMA);
-            outG[i] = Math.pow(inG[i], INV_GAMMA);
-            outB[i] = Math.pow(inB[i], INV_GAMMA);
+            outR[i] = Math.pow(inR[i], invGamma);
+            outG[i] = Math.pow(inG[i], invGamma);
+            outB[i] = Math.pow(inB[i], invGamma);
         }
 
         return new double[][]{outR, outG, outB};

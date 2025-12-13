@@ -19,6 +19,8 @@ public class Config {
     private List<TransformationConfig> transformations;
     @JsonProperty(value = "affine_params", required = true)
     private List<AffineParams> affineParams;
+    @JsonProperty(value = "gamma", required = true)
+    private double gamma;
 
     public Size getSize() { return size; }
     public void setSize(Size size) { this.size = size; }
@@ -49,5 +51,13 @@ public class Config {
 
     public void setTransformations(List<TransformationConfig> transformations) {
         this.transformations = transformations;
+    }
+
+    public double getGamma() {
+        return gamma;
+    }
+
+    public void setGamma(double gamma) {
+        this.gamma = gamma;
     }
 }

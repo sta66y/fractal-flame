@@ -24,7 +24,7 @@ public class ImageProcessorTest {
 
         when(normalizer.normalize(histogram)).thenReturn(normalizedArray);
         when(logCorrection.apply(histogram, normalizedArray)).thenReturn(logArray);
-        when(gammaCorrection.apply(histogram, logArray)).thenReturn(gammaArray);
+        when(gammaCorrection.apply(logArray)).thenReturn(gammaArray);
 
         ImageProcessor processor = new ImageProcessor(normalizer, logCorrection, gammaCorrection);
 
@@ -34,6 +34,6 @@ public class ImageProcessorTest {
 
         verify(normalizer, times(1)).normalize(histogram);
         verify(logCorrection, times(1)).apply(histogram, normalizedArray);
-        verify(gammaCorrection, times(1)).apply(histogram, logArray);
+        verify(gammaCorrection, times(1)).apply(logArray);
     }
 }
