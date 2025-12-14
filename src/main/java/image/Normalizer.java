@@ -1,9 +1,9 @@
 package image;
 
+import java.util.concurrent.atomic.AtomicLongArray;
 import model.Histogram;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import java.util.concurrent.atomic.AtomicLongArray;
 
 public class Normalizer {
     private static final Logger logger = LogManager.getLogger(Normalizer.class);

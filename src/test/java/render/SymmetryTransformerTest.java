@@ -1,11 +1,10 @@
 package render;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.awt.Color;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class SymmetryTransformerTest {
 
@@ -30,7 +29,7 @@ class SymmetryTransformerTest {
         double[][] result = transformer.applySymmetry(2.5, -1.3);
 
         assertEquals(1, result.length);
-        assertArrayEquals(new double[]{2.5, -1.3}, result[0], 1e-9);
+        assertArrayEquals(new double[] {2.5, -1.3}, result[0], 1e-9);
     }
 
     @Test
@@ -51,8 +50,8 @@ class SymmetryTransformerTest {
         double[][] result = transformer.applySymmetry(1, 0);
 
         assertEquals(2, result.length);
-        assertArrayEquals(new double[]{1, 0}, result[0], 1e-9);
-        assertArrayEquals(new double[]{-1, 0}, result[1], 1e-9);
+        assertArrayEquals(new double[] {1, 0}, result[0], 1e-9);
+        assertArrayEquals(new double[] {-1, 0}, result[1], 1e-9);
     }
 
     @Test
@@ -118,7 +117,7 @@ class SymmetryTransformerTest {
 
         assertEquals(4, result.length);
         for (double[] point : result) {
-            assertArrayEquals(new double[]{0, 0}, point, 1e-9);
+            assertArrayEquals(new double[] {0, 0}, point, 1e-9);
         }
     }
 

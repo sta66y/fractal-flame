@@ -10,7 +10,7 @@ public class AffineTransformation {
     }
 
     public double[] apply(double x, double y) {
-        return new double[]{
+        return new double[] {
             affineParams.getA() * x + affineParams.getB() * y + affineParams.getC(),
             affineParams.getD() * x + affineParams.getE() * y + affineParams.getF()
         };

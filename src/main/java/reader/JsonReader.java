@@ -3,11 +3,11 @@ package reader;
 import com.fasterxml.jackson.core.exc.StreamReadException;
 import com.fasterxml.jackson.databind.DatabindException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.nio.file.Path;
 import model.Config;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import java.io.IOException;
-import java.nio.file.Path;
 
 public class JsonReader {
     private static final Logger logger = LogManager.getLogger(JsonReader.class);

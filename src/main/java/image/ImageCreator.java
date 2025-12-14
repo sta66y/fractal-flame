@@ -1,8 +1,8 @@
 package image;
 
+import java.awt.image.BufferedImage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import java.awt.image.BufferedImage;
 
 public class ImageCreator {
     private static final Logger logger = LogManager.getLogger(ImageCreator.class);
@@ -27,9 +27,9 @@ public class ImageCreator {
                 int green = (int) Math.round(greenDouble);
                 int blue = (int) Math.round(blueDouble);
 
-                red   = Math.clamp(red,   0, 255);
+                red = Math.clamp(red, 0, 255);
                 green = Math.clamp(green, 0, 255);
-                blue  = Math.clamp(blue,  0, 255);
+                blue = Math.clamp(blue, 0, 255);
 
                 int rgb = (red << 16) | (green << 8) | blue;
                 image.setRGB(x, y, rgb);

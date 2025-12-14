@@ -8,27 +8,22 @@ public class InputValidator {
         if (config.width() <= 0 || config.height() <= 0)
             throw new IllegalArgumentException("Некорректный размер изображения");
 
-        if (config.iterationCount() <= 0)
-            throw new IllegalArgumentException("iterationCount должен быть > 0");
+        if (config.iterationCount() <= 0) throw new IllegalArgumentException("iterationCount должен быть > 0");
 
-        if (config.threadCount() <= 0)
-            throw new IllegalArgumentException("threads должен быть > 0");
+        if (config.threadCount() <= 0) throw new IllegalArgumentException("threads должен быть > 0");
 
-        if (config.gamma() <= 0)
-            throw new IllegalArgumentException("gamma должна быть > 0");
+        if (config.gamma() <= 0) throw new IllegalArgumentException("gamma должна быть > 0");
 
-        if (config.symmetryLevel() < 1)
-            throw new IllegalArgumentException("symmetryLevel должен быть >= 1");
+        if (config.symmetryLevel() < 1) throw new IllegalArgumentException("symmetryLevel должен быть >= 1");
 
-        if (config.transformationConfigs() == null || config.transformationConfigs().isEmpty())
+        if (config.transformationConfigs() == null
+                || config.transformationConfigs().isEmpty())
             throw new IllegalArgumentException("TransformationConfig не заданы");
 
-        if (config.outputPath() == null)
-            throw new IllegalArgumentException("outputPath не задан");
+        if (config.outputPath() == null) throw new IllegalArgumentException("outputPath не задан");
 
         config.transformationConfigs().forEach(t -> {
-            if (t.weight() < 0)
-                throw new IllegalArgumentException("Веса трансформаций должны быть >= 0");
+            if (t.weight() < 0) throw new IllegalArgumentException("Веса трансформаций должны быть >= 0");
         });
     }
 }

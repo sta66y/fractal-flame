@@ -2,8 +2,7 @@ package render.transformation;
 
 import java.awt.Color;
 
-
-public class SinusoidalTransformation extends AbstractTransformation{
+public class SinusoidalTransformation extends AbstractTransformation {
     public SinusoidalTransformation(double weight, Color color, AffineTransformation affineTransformation) {
         super(weight, color, affineTransformation);
     }
@@ -17,6 +16,6 @@ public class SinusoidalTransformation extends AbstractTransformation{
         double x2 = Math.sin(x1);
         double y2 = Math.sin(y1);
 
-        return new double[]{x2, y2};
+        return new double[] {x2, y2};
     }
 }

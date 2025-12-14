@@ -1,11 +1,11 @@
 package image;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Path;
+import javax.imageio.ImageIO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class ImageWriter {
     private static final Logger logger = LogManager.getLogger(ImageWriter.class);
@@ -14,7 +14,7 @@ public class ImageWriter {
         logger.info("Запись изображения в {}...", path);
         try {
             ImageIO.write(image, "png", path.toFile());
-        } catch (IOException _) {
+        } catch (IOException e) {
             throw new IOException("Не удалось сохранить изображение в файл");
         }
     }

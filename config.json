@@ -1,0 +1,24 @@
+{
+    "size": {
+        "width": 1234,
+        "height": 1080
+    },
+    "iteration_count": 20000000,
+    "output_path": "fire.png",
+    "threads": 4,
+    "seed": 12345,
+    "functions": [
+        {"name": "horseshoe", "weight": 0.5},
+        {"name": "sinusoidal", "weight": 0.3},
+        {"name": "linear", "weight": 0.2}
+    ],
+    "affine_params": [
+        {
+            "a": 0.6, "b": 0.1, "c": -0.2,
+            "d": -0.1, "e": 0.6, "f": 0.3
+        }
+    ],
+    "enable_gamma" : true,
+    "gamma": 4.0,
+    "symmetry_level": 5
+}

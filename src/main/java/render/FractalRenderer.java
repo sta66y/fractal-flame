@@ -1,13 +1,13 @@
 package render;
 
-import model.Histogram;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import render.transformation.Transformation;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import model.Histogram;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import render.transformation.Transformation;
 
 public class FractalRenderer {
     private static final Logger logger = LogManager.getLogger(FractalRenderer.class);
@@ -20,10 +20,11 @@ public class FractalRenderer {
     private static final int WARMUP_ITERATIONS = 1000;
     private static final int LOG_INTERVAL = 1_000_000;
 
-    public FractalRenderer(TransformationSelector transformationSelector,
-                           ViewMapper viewMapper,
-                           SymmetryTransformer symmetryTransformer,
-                           long seed) {
+    public FractalRenderer(
+            TransformationSelector transformationSelector,
+            ViewMapper viewMapper,
+            SymmetryTransformer symmetryTransformer,
+            long seed) {
         this.transformationSelector = transformationSelector;
         this.viewMapper = viewMapper;
         this.symmetryTransformer = symmetryTransformer;
@@ -53,8 +54,7 @@ public class FractalRenderer {
         int height = histogram.getHeight();
 
         String threadName = Thread.currentThread().getName();
-        logger.info("Рендеринг начат для потока {} ({} итераций)",
-            threadName, iterationsCount);
+        logger.info("Рендеринг начат для потока {} ({} итераций)", threadName, iterationsCount);
 
         long nextLogPoint = LOG_INTERVAL;
 
@@ -80,8 +80,8 @@ public class FractalRenderer {
 
             if (iteration == nextLogPoint) {
                 double percent = (iteration * 100.0) / iterationsCount;
-                logger.info("Поток {}: выполнено {}/{} итераций ({}%)",
-                    threadName, iteration, iterationsCount, percent);
+                logger.info(
+                        "Поток {}: выполнено {}/{} итераций ({}%)", threadName, iteration, iterationsCount, percent);
 
                 nextLogPoint = Math.min(iterationsCount, nextLogPoint + LOG_INTERVAL);
             }
@@ -99,14 +99,14 @@ public class FractalRenderer {
             y = nextPoint[1];
         }
 
-        return new double[]{x, y};
+        return new double[] {x, y};
     }
 
     private double[] getStartCoordinates(Random random) {
         double x = random.nextDouble() * 2 - 1;
         double y = random.nextDouble() * 2 - 1;
 
-        return new double[]{x, y};
+        return new double[] {x, y};
     }
 
     private long getIterationsCountForEachThread(long total, int threads, int index) {

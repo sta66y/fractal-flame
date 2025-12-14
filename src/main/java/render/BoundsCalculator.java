@@ -1,9 +1,9 @@
 package render;
 
+import java.util.Random;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import render.transformation.Transformation;
-import java.util.Random;
 
 public class BoundsCalculator {
     private static final Logger logger = LogManager.getLogger(BoundsCalculator.class);
@@ -16,17 +16,18 @@ public class BoundsCalculator {
     private static final double MIN_VALUE = 0.05;
     private static final int BOUNDS_ITERATIONS = 10000;
 
-    public BoundsCalculator(TransformationSelector transformationSelector,
-                            Random random,
-                            SymmetryTransformer symmetryTransformer) {
+    public BoundsCalculator(
+            TransformationSelector transformationSelector, Random random, SymmetryTransformer symmetryTransformer) {
         this.transformationSelector = transformationSelector;
         this.random = random;
         this.symmetryTransformer = symmetryTransformer;
     }
 
     double[] calculateBounds() {
-        logger.info("Вычисление границ фрактала ({} итераций, симметрия уровня {})...",
-            BOUNDS_ITERATIONS, symmetryTransformer.getSymmetryLevel());
+        logger.info(
+                "Вычисление границ фрактала ({} итераций, симметрия уровня {})...",
+                BOUNDS_ITERATIONS,
+                symmetryTransformer.getSymmetryLevel());
 
         double x = random.nextDouble();
         double y = random.nextDouble();
@@ -71,6 +72,6 @@ public class BoundsCalculator {
         double viewMinY = minY - paddingY;
         double viewMaxY = maxY + paddingY;
 
-        return new double[]{viewMinX, viewMinY, viewMaxX, viewMaxY};
+        return new double[] {viewMinX, viewMinY, viewMaxX, viewMaxY};
     }
 }

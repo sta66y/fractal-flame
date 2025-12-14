@@ -1,41 +1,42 @@
 package render;
 
-import model.*;
-import org.junit.jupiter.api.*;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
-import render.transformation.*;
-import service.ColorPalette;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-
-import static org.junit.jupiter.api.Assertions.*;
+import model.*;
+import org.junit.jupiter.api.*;
+import render.transformation.*;
+import service.ColorPalette;
 
 class RenderEngineRealBenchmarkTest {
 
-    private AppConfig createBenchmarkConfig(int width, int height, long iterations,
-                                            int threadCount, int symmetryLevel) {
+    private AppConfig createBenchmarkConfig(
+            int width, int height, long iterations, int threadCount, int symmetryLevel) {
         return new AppConfig(
-            width, height,
-            12345L, iterations,
-            Path.of("benchmark_result.png"),
-            threadCount,
-            null,
-            List.of(
-                new TransformationConfig(TransformationType.LINEAR, 1.0),
-                new TransformationConfig(TransformationType.SWIRL, 0.7),
-                new TransformationConfig(TransformationType.SINUSOIDAL, 0.5)
-            ),
-            2.2,
-            Map.of(TransformationType.LINEAR, "#FF0000",
-                TransformationType.SWIRL, "#00FF00",
-                TransformationType.SINUSOIDAL, "#0000FF"),
-            true,
-            symmetryLevel
-        );
+                width,
+                height,
+                12345L,
+                iterations,
+                Path.of("benchmark_result.png"),
+                threadCount,
+                null,
+                List.of(
+                        new TransformationConfig(TransformationType.LINEAR, 1.0),
+                        new TransformationConfig(TransformationType.SWIRL, 0.7),
+                        new TransformationConfig(TransformationType.SINUSOIDAL, 0.5)),
+                2.2,
+                Map.of(
+                        TransformationType.LINEAR,
+                        "#FF0000",
+                        TransformationType.SWIRL,
+                        "#00FF00",
+                        TransformationType.SINUSOIDAL,
+                        "#0000FF"),
+                true,
+                symmetryLevel);
     }
 
     @Test
@@ -54,9 +55,7 @@ class RenderEngineRealBenchmarkTest {
         for (int i = 0; i < threadCounts.length; i++) {
             int threads = threadCounts[i];
 
-            AppConfig config = createBenchmarkConfig(
-                1920, 1080, totalIterations, threads, 1
-            );
+            AppConfig config = createBenchmarkConfig(1920, 1080, totalIterations, threads, 1);
 
             ColorPalette palette = new ColorPalette(config);
             List<Transformation> transformations = TransformationFactory.build(config, palette);
@@ -71,8 +70,7 @@ class RenderEngineRealBenchmarkTest {
             executionTimes[i] = TimeUnit.NANOSECONDS.toMillis(endTime - startTime);
 
             System.out.printf("Завершено за %,d мс", executionTimes[i]);
-            System.out.printf(" (%,.0f итераций/сек)",
-                totalIterations / (executionTimes[i] / 1000.0));
+            System.out.printf(" (%,.0f итераций/сек)", totalIterations / (executionTimes[i] / 1000.0));
 
             assertTrue(histogram.getMaxHitCount() > 0, "Должны быть отрендерены точки");
         }
@@ -95,8 +93,7 @@ class RenderEngineRealBenchmarkTest {
             double speed = totalIterations / (times[i] / 1000.0);
             double speedup = (double) times[0] / times[i];
 
-            System.out.printf("  %2d   | %9d  | %18.0f  | %8.2fx ",
-                threadCounts[i], times[i], speed, speedup);
+            System.out.printf("  %2d   | %9d  | %18.0f  | %8.2fx ", threadCounts[i], times[i], speed, speedup);
             System.out.println();
         }
     }

@@ -1,5 +1,8 @@
 package render.transformation;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import model.AffineParams;
 import model.AppConfig;
 import model.TransformationConfig;
@@ -7,9 +10,6 @@ import model.TransformationType;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import service.ColorPalette;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 public class TransformationFactory {
     private static final Logger logger = LogManager.getLogger(TransformationFactory.class);
@@ -24,16 +24,13 @@ public class TransformationFactory {
         List<Transformation> list = new ArrayList<>();
 
         for (int i = 0; i < config.transformationConfigs().size(); i++) {
-            TransformationConfig transformationConfig = config.transformationConfigs().get(i);
+            TransformationConfig transformationConfig =
+                    config.transformationConfigs().get(i);
             TransformationType type = transformationConfig.type();
             double weight = transformationConfig.weight();
             AffineParams params = getAffine(config, i);
 
-            list.add(type.create(
-                weight,
-                palette.getColor(type),
-                new AffineTransformation(params)
-            ));
+            list.add(type.create(weight, palette.getColor(type), new AffineTransformation(params)));
         }
 
         logger.info("Создано {} преобразований", list.size());

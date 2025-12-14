@@ -1,10 +1,10 @@
 package cli.converter;
 
+import java.util.ArrayList;
+import java.util.List;
 import model.TransformationConfig;
 import model.TransformationType;
 import picocli.CommandLine.ITypeConverter;
-import java.util.ArrayList;
-import java.util.List;
 
 public class TransformationConfigConverter implements ITypeConverter<List<TransformationConfig>> {
     @Override
@@ -23,10 +23,10 @@ public class TransformationConfigConverter implements ITypeConverter<List<Transf
 
             try {
                 TransformationConfig transformationConfig =
-                    new TransformationConfig(type, Double.parseDouble(transformation[1]));
+                        new TransformationConfig(type, Double.parseDouble(transformation[1]));
 
                 transformationConfigs.add(transformationConfig);
-            } catch (NumberFormatException _) {
+            } catch (NumberFormatException e) {
                 throw new NumberFormatException("Не удалось спарсить вес трансформации в double");
             }
         }

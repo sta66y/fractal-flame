@@ -27,7 +27,7 @@ public class SymmetryTransformer {
 
     public double[][] applySymmetry(double x, double y) {
         if (symmetryLevel == 1) {
-            return new double[][]{{x, y}};
+            return new double[][] {{x, y}};
         }
 
         double[][] result = new double[symmetryLevel][2];
@@ -45,7 +45,7 @@ public class SymmetryTransformer {
 
     public Color[] applySymmetry(Color color) {
         if (symmetryLevel == 1) {
-            return new Color[]{color};
+            return new Color[] {color};
         }
 
         Color[] result = new Color[symmetryLevel];

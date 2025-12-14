@@ -1,12 +1,12 @@
 package image;
 
-import model.Histogram;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+
+import model.Histogram;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 public class GammaCorrectionTest {
 
@@ -64,11 +64,7 @@ public class GammaCorrectionTest {
         Histogram histogram = mock(Histogram.class);
         when(histogram.getSize()).thenReturn(0);
 
-        double[][] input = {
-            {},
-            {},
-            {}
-        };
+        double[][] input = {{}, {}, {}};
 
         double[][] result = gammaCorrection.apply(input);
 

@@ -17,7 +17,7 @@ public class SwirlTransformation extends AbstractTransformation {
         double r = Math.sqrt(x1 * x1 + y1 * y1);
 
         if (r < 1e-10) {
-            return new double[]{x1, y1};
+            return new double[] {x1, y1};
         }
 
         double theta = Math.atan2(y1, x1);
@@ -28,6 +28,6 @@ public class SwirlTransformation extends AbstractTransformation {
         double x2 = r * Math.cos(newTheta);
         double y2 = r * Math.sin(newTheta);
 
-        return new double[]{x2, y2};
+        return new double[] {x2, y2};
     }
 }

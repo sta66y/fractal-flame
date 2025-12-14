@@ -1,17 +1,16 @@
 package render;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.List;
+import java.util.Random;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import render.transformation.Transformation;
-
-import java.util.List;
-import java.util.Random;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class TransformationSelectorTest {
@@ -69,7 +68,6 @@ class TransformationSelectorTest {
             assertEquals(transformation3, result);
         }
     }
-
 
     @Test
     @DisplayName("Должен выбирать трансформацию при случайном значении 0")

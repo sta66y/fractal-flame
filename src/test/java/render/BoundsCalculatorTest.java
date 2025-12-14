@@ -1,17 +1,16 @@
 package render;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.*;
+
+import java.util.Random;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import render.transformation.Transformation;
-
-import java.util.Random;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class BoundsCalculatorTest {
@@ -30,16 +29,11 @@ class BoundsCalculatorTest {
     void calculateBounds_ShouldCalculateCorrectBounds() {
         Random fixedRandom = new Random(1);
         when(symmetryTransformer.getSymmetryLevel()).thenReturn(1);
-        when(symmetryTransformer.applySymmetry(anyDouble(), anyDouble()))
-            .thenReturn(new double[][]{{1.0, 2.0}});
-        when(transformationSelector.getRandomTransformation(fixedRandom))
-            .thenReturn(transformation);
-        when(transformation.apply(anyDouble(), anyDouble()))
-            .thenReturn(new double[]{1.0, 2.0});
+        when(symmetryTransformer.applySymmetry(anyDouble(), anyDouble())).thenReturn(new double[][] {{1.0, 2.0}});
+        when(transformationSelector.getRandomTransformation(fixedRandom)).thenReturn(transformation);
+        when(transformation.apply(anyDouble(), anyDouble())).thenReturn(new double[] {1.0, 2.0});
 
-        BoundsCalculator calculator = new BoundsCalculator(
-            transformationSelector, fixedRandom, symmetryTransformer
-        );
+        BoundsCalculator calculator = new BoundsCalculator(transformationSelector, fixedRandom, symmetryTransformer);
 
         double[] bounds = calculator.calculateBounds();
 
@@ -56,15 +50,11 @@ class BoundsCalculatorTest {
         Random fixedRandom = new Random(1);
         when(symmetryTransformer.getSymmetryLevel()).thenReturn(1);
         when(symmetryTransformer.applySymmetry(anyDouble(), anyDouble()))
-            .thenReturn(new double[][]{{0.0, 0.0}, {1.0, 1.0}});
-        when(transformationSelector.getRandomTransformation(fixedRandom))
-            .thenReturn(transformation);
-        when(transformation.apply(anyDouble(), anyDouble()))
-            .thenReturn(new double[]{0.5, 0.5});
+                .thenReturn(new double[][] {{0.0, 0.0}, {1.0, 1.0}});
+        when(transformationSelector.getRandomTransformation(fixedRandom)).thenReturn(transformation);
+        when(transformation.apply(anyDouble(), anyDouble())).thenReturn(new double[] {0.5, 0.5});
 
-        BoundsCalculator calculator = new BoundsCalculator(
-            transformationSelector, fixedRandom, symmetryTransformer
-        );
+        BoundsCalculator calculator = new BoundsCalculator(transformationSelector, fixedRandom, symmetryTransformer);
 
         double[] bounds = calculator.calculateBounds();
 

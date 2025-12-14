@@ -38,6 +38,6 @@ public class LogCorrection {
             }
         }
 
-        return new double[][]{outR, outG, outB};
+        return new double[][] {outR, outG, outB};
     }
 }

@@ -35,41 +35,90 @@ public class Config {
 
     private Map<TransformationType, String> customColors;
 
-    public Size getSize() { return size; }
-    public void setSize(Size size) { this.size = size; }
+    public Size getSize() {
+        return size;
+    }
 
-    public Integer getIterationCount() { return iterationCount; }
-    public void setIterationCount(Integer iterationCount) { this.iterationCount = iterationCount; }
+    public void setSize(Size size) {
+        this.size = size;
+    }
 
-    public Path getOutputPath() { return outputPath; }
-    public void setOutputPath(Path outputPath) { this.outputPath = outputPath; }
+    public Integer getIterationCount() {
+        return iterationCount;
+    }
 
-    public Integer getThreads() { return threads; }
-    public void setThreads(Integer threads) { this.threads = threads; }
+    public void setIterationCount(Integer iterationCount) {
+        this.iterationCount = iterationCount;
+    }
 
-    public Long getSeed() { return seed; }
-    public void setSeed(Long seed) { this.seed = seed; }
+    public Path getOutputPath() {
+        return outputPath;
+    }
 
-    public List<TransformationConfig> getTransformations() { return transformations; }
-    public void setTransformations(List<TransformationConfig> transformations) { this.transformations = transformations; }
+    public void setOutputPath(Path outputPath) {
+        this.outputPath = outputPath;
+    }
 
-    public List<AffineParams> getAffineParams() { return affineParams; }
-    public void setAffineParams(List<AffineParams> affineParams) { this.affineParams = affineParams; }
+    public Integer getThreads() {
+        return threads;
+    }
 
-    public Double getGamma() { return gamma; }
-    public void setGamma(Double gamma) { this.gamma = gamma; }
+    public void setThreads(Integer threads) {
+        this.threads = threads;
+    }
 
-    public Boolean isGammaCorrectionEnabled() { return gammaCorrectionEnabled; }
+    public Long getSeed() {
+        return seed;
+    }
+
+    public void setSeed(Long seed) {
+        this.seed = seed;
+    }
+
+    public List<TransformationConfig> getTransformations() {
+        return transformations;
+    }
+
+    public void setTransformations(List<TransformationConfig> transformations) {
+        this.transformations = transformations;
+    }
+
+    public List<AffineParams> getAffineParams() {
+        return affineParams;
+    }
+
+    public void setAffineParams(List<AffineParams> affineParams) {
+        this.affineParams = affineParams;
+    }
+
+    public Double getGamma() {
+        return gamma;
+    }
+
+    public void setGamma(Double gamma) {
+        this.gamma = gamma;
+    }
+
+    public Boolean isGammaCorrectionEnabled() {
+        return gammaCorrectionEnabled;
+    }
+
     public void setGammaCorrectionEnabled(Boolean gammaCorrectionEnabled) {
         this.gammaCorrectionEnabled = gammaCorrectionEnabled;
     }
 
-    public Integer getSymmetryLevel() { return symmetryLevel; }
+    public Integer getSymmetryLevel() {
+        return symmetryLevel;
+    }
+
     public void setSymmetryLevel(Integer symmetryLevel) {
         this.symmetryLevel = symmetryLevel;
     }
 
-    public Map<TransformationType, String> getCustomColors() { return customColors; }
+    public Map<TransformationType, String> getCustomColors() {
+        return customColors;
+    }
+
     public void setCustomColors(Map<TransformationType, String> customColors) {
         this.customColors = customColors;
     }

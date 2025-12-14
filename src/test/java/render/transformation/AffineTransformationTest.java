@@ -1,10 +1,10 @@
 package render.transformation;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+
 import model.AffineParams;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 public class AffineTransformationTest {
 
@@ -16,7 +16,7 @@ public class AffineTransformationTest {
 
         double[] result = transformation.apply(1, 1);
 
-        assertArrayEquals(new double[]{6.0, 15.0}, result);
+        assertArrayEquals(new double[] {6.0, 15.0}, result);
     }
 
     @Test
@@ -27,7 +27,7 @@ public class AffineTransformationTest {
 
         double[] result = transformation.apply(0, 0);
 
-        assertArrayEquals(new double[]{0.0, 0.0}, result);
+        assertArrayEquals(new double[] {0.0, 0.0}, result);
     }
 
     @Test
@@ -38,6 +38,6 @@ public class AffineTransformationTest {
 
         double[] result = transformation.apply(-2, 3);
 
-        assertArrayEquals(new double[]{5.0, -17.0}, result);
+        assertArrayEquals(new double[] {5.0, -17.0}, result);
     }
 }

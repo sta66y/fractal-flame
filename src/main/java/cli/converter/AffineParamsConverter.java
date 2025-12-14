@@ -1,9 +1,9 @@
 package cli.converter;
 
-import model.AffineParams;
-import picocli.CommandLine.ITypeConverter;
 import java.util.ArrayList;
 import java.util.List;
+import model.AffineParams;
+import picocli.CommandLine.ITypeConverter;
 
 public class AffineParamsConverter implements ITypeConverter<List<AffineParams>> {
 
@@ -28,7 +28,7 @@ public class AffineParamsConverter implements ITypeConverter<List<AffineParams>>
                 double e = Double.parseDouble(affine[4]);
                 double f = Double.parseDouble(affine[5]);
                 affineParams.add(AffineParams.create(a, b, c, d, e, f));
-            } catch (NumberFormatException _) {
+            } catch (NumberFormatException e) {
                 throw new NumberFormatException("Один или несколько параметров невозможно спарсить в double");
             }
         }

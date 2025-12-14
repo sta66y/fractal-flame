@@ -1,15 +1,14 @@
 package reader;
 
-import model.Config;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
-import static org.junit.jupiter.api.Assertions.*;
+import model.Config;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class JsonReaderTest {
 
@@ -19,7 +18,8 @@ class JsonReaderTest {
     @Test
     @DisplayName("Должен корректно читать валидный JSON конфиг")
     void readJson_ShouldReadValidConfig() throws IOException {
-        String json = """
+        String json =
+                """
             {
                 "size": {
                     "width": 1920,
@@ -54,7 +54,8 @@ class JsonReaderTest {
     @Test
     @DisplayName("Должен читать конфиг со всеми полями")
     void readJson_ShouldReadFullConfig() throws IOException {
-        String json = """
+        String json =
+                """
             {
                 "size": {
                     "width": 800,
@@ -112,8 +113,7 @@ class JsonReaderTest {
     void readJson_ShouldThrowException_WhenFileNotFound() {
         Path nonExistentFile = tempDir.resolve("nonexistent.json");
 
-        IOException exception = assertThrows(IOException.class,
-            () -> JsonReader.readJson(nonExistentFile));
+        IOException exception = assertThrows(IOException.class, () -> JsonReader.readJson(nonExistentFile));
 
         assertTrue(exception.getMessage().contains("IO ошибка"));
     }
@@ -126,11 +126,10 @@ class JsonReaderTest {
         Path configFile = tempDir.resolve("config.json");
         Files.writeString(configFile, invalidJson);
 
-        IOException exception = assertThrows(IOException.class,
-            () -> JsonReader.readJson(configFile));
+        IOException exception = assertThrows(IOException.class, () -> JsonReader.readJson(configFile));
 
-        assertTrue(exception.getMessage().contains("Ошибка чтения файла") ||
-            exception.getMessage().contains("Ошибка преобразования JSON"));
+        assertTrue(exception.getMessage().contains("Ошибка чтения файла")
+                || exception.getMessage().contains("Ошибка преобразования JSON"));
     }
 
     @Test
@@ -145,8 +144,7 @@ class JsonReaderTest {
         Path configFile = tempDir.resolve("config.json");
         Files.writeString(configFile, wrongJson);
 
-        IOException exception = assertThrows(IOException.class,
-            () -> JsonReader.readJson(configFile));
+        IOException exception = assertThrows(IOException.class, () -> JsonReader.readJson(configFile));
 
         assertTrue(exception.getMessage().contains("Ошибка преобразования JSON"));
     }
@@ -154,7 +152,8 @@ class JsonReaderTest {
     @Test
     @DisplayName("Должен читать конфиг без опциональных полей")
     void readJson_ShouldReadConfigWithoutOptionalFields() throws IOException {
-        String minimalJson = """
+        String minimalJson =
+                """
             {
                 "size": {
                     "width": 1920,

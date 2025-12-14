@@ -1,7 +1,7 @@
 package model;
 
-import render.transformation.*;
 import java.awt.Color;
+import render.transformation.*;
 
 public enum TransformationType {
     HEART("heart", HeartTransformation::new),
@@ -24,8 +24,7 @@ public enum TransformationType {
         this.creator = creator;
     }
 
-    public AbstractTransformation create(double weight, Color color,
-                                         AffineTransformation affine) {
+    public AbstractTransformation create(double weight, Color color, AffineTransformation affine) {
         return creator.create(weight, color, affine);
     }
 

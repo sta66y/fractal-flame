@@ -51,3 +51,6 @@ Run Black Box Tests:
   script:
     - ./tests/run.sh tests/cases target/project-1.0.jar
 
+before_script:
+  - apt-get update -y
+  - apt-get install -y xxd

@@ -1,11 +1,11 @@
 package image;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
 import model.Histogram;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 class LogCorrectionTest {
 
@@ -32,20 +32,8 @@ class LogCorrectionTest {
 
         double[][] result = logCorrection.apply(histogram, normalized);
 
-        assertArrayEquals(
-            new double[]{1.0 * logFactor0, 1.0 * logFactor1, 0.0},
-            result[0],
-            1e-9
-        );
-        assertArrayEquals(
-            new double[]{2.0 * logFactor0, 2.0 * logFactor1, 0.0},
-            result[1],
-            1e-9
-        );
-        assertArrayEquals(
-            new double[]{3.0 * logFactor0, 3.0 * logFactor1, 0.0},
-            result[2],
-            1e-9
-        );
+        assertArrayEquals(new double[] {1.0 * logFactor0, 1.0 * logFactor1, 0.0}, result[0], 1e-9);
+        assertArrayEquals(new double[] {2.0 * logFactor0, 2.0 * logFactor1, 0.0}, result[1], 1e-9);
+        assertArrayEquals(new double[] {3.0 * logFactor0, 3.0 * logFactor1, 0.0}, result[2], 1e-9);
     }
 }

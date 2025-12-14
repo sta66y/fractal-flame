@@ -2,8 +2,7 @@ package render.transformation;
 
 import java.awt.Color;
 
-
-public class HorseshoeTransformation extends AbstractTransformation{
+public class HorseshoeTransformation extends AbstractTransformation {
     public HorseshoeTransformation(double weight, Color color, AffineTransformation affineTransformation) {
         super(weight, color, affineTransformation);
     }
@@ -19,6 +18,6 @@ public class HorseshoeTransformation extends AbstractTransformation{
         double x2 = (x1 - y1) * (x1 + y1) / sqrt;
         double y2 = (2 * x1 * y1) / sqrt;
 
-        return new double[]{x2, y2};
+        return new double[] {x2, y2};
     }
 }

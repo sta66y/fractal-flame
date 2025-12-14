@@ -30,6 +30,6 @@ public class GammaCorrection {
             outB[i] = Math.pow(inB[i], invGamma);
         }
 
-        return new double[][]{outR, outG, outB};
+        return new double[][] {outR, outG, outB};
     }
 }

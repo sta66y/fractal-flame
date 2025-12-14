@@ -1,13 +1,13 @@
 package service;
 
-import model.AppConfig;
-import model.TransformationType;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import java.awt.Color;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
+import model.AppConfig;
+import model.TransformationType;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class ColorPalette {
     private static final Logger logger = LogManager.getLogger(ColorPalette.class);
@@ -22,10 +22,11 @@ public class ColorPalette {
         if (config.customColors() != null) {
             logger.info("Загрузка кастомных цветов...");
             try {
-                for (Map.Entry<TransformationType, String> entry : config.customColors().entrySet()) {
+                for (Map.Entry<TransformationType, String> entry :
+                        config.customColors().entrySet()) {
                     colors.put(entry.getKey(), Color.decode(entry.getValue()));
                 }
-            } catch (NumberFormatException _) {
+            } catch (NumberFormatException e) {
                 throw new NumberFormatException("Ошибка парсинга кастомных цветов");
             }
 
@@ -37,11 +38,7 @@ public class ColorPalette {
     private void setDefaultColors() {
         logger.info("Генерация рандомных цветов...");
         for (TransformationType type : TransformationType.values()) {
-            Color randomColor = new Color(
-                random.nextInt(256),
-                random.nextInt(256),
-                random.nextInt(256)
-            );
+            Color randomColor = new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
             colors.put(type, randomColor);
         }
     }

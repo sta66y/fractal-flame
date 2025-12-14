@@ -3,10 +3,10 @@ package service;
 import image.ImageCreator;
 import image.ImageProcessor;
 import image.ImageWriter;
-import model.AppConfig;
-import model.Histogram;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import model.AppConfig;
+import model.Histogram;
 
 public class ImageService {
     public void save(Histogram histogram, AppConfig config) throws IOException {

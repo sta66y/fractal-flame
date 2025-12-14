@@ -2,7 +2,7 @@ package render.transformation;
 
 import java.awt.Color;
 
-public abstract class AbstractTransformation implements Transformation{
+public abstract class AbstractTransformation implements Transformation {
 
     protected final double weight;
     protected final Color color;
