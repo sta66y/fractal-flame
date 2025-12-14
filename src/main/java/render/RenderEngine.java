@@ -13,17 +13,20 @@ public class RenderEngine {
 
     private final long seed;
     private final TransformationSelector transformationSelector;
-    private final BoundsCalculator boundsCalculator;
 
-    public RenderEngine(List<Transformation> transformations, long seed) {
-        this.seed = seed;
+    public RenderEngine(List<Transformation> transformations, AppConfig config) {
+        this.seed = config.seed();
         transformationSelector = new TransformationSelector(transformations);
-        boundsCalculator = new BoundsCalculator(transformationSelector, new Random(seed));
     }
 
     public Histogram render(AppConfig config) throws InterruptedException {
         logger.info("Начало рендеринга: {}x{}, {} итераций, {} потоков", config.width(),
             config.height(), config.iterationCount(), config.threadCount());
+
+        BoundsCalculator boundsCalculator = new BoundsCalculator(
+            transformationSelector,
+            new Random(seed)
+        );
 
         double[] bounds = boundsCalculator.calculateBounds();
 

@@ -16,7 +16,6 @@ public class FractalRenderer {
     private final long seed;
 
     private static final int WARMUP_ITERATIONS = 1000;
-    private static final int LOG_INTERVAL = 1000000;
 
     public FractalRenderer(TransformationSelector transformationSelector, ViewMapper viewMapper, long seed) {
         this.transformationSelector = transformationSelector;
@@ -27,13 +26,14 @@ public class FractalRenderer {
     List<Thread> createThreads(Histogram histogram, long iterationsCount, int threadsCount) {
         List<Thread> threads = new ArrayList<>(threadsCount);
         for (int i = 0; i < threadsCount; i++) {
+            int finalI = i;
             threads.add(new Thread(() -> {
-                Random random = new Random(seed);
+                Random random = new Random(seed + finalI);
 
                 double[] startPoint = getStartCoordinates(random);
                 double[] warmedPoint = warmup(startPoint[0], startPoint[1], random);
 
-                long iterationsCountForThread = getIterationsCountForEachThread(iterationsCount, threadsCount);
+                long iterationsCountForThread = getIterationsCountForEachThread(iterationsCount, threadsCount, finalI);
 
                 render(histogram, iterationsCountForThread, warmedPoint[0], warmedPoint[1], random);
             }));
@@ -81,8 +81,11 @@ public class FractalRenderer {
         return new double[]{x, y};
     }
 
-    private long getIterationsCountForEachThread(long iterationsCount, int threadsCount) {
-        return iterationsCount / threadsCount; //TODO
+    private long getIterationsCountForEachThread(long total, int threads, int index) {
+        long base = total / threads;
+        long remainder = total % threads;
+        return base + (index < remainder ? 1 : 0);
     }
+
 
 }

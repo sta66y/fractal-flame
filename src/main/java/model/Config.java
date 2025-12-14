@@ -3,6 +3,7 @@ package model;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 
 public class Config {
     @JsonProperty(required = true)
@@ -14,13 +15,14 @@ public class Config {
     @JsonProperty(required = true)
     private int threads;
     @JsonProperty(required = true)
-    private double seed;
+    private long seed;
     @JsonProperty(value = "functions", required = true)
     private List<TransformationConfig> transformations;
     @JsonProperty(value = "affine_params", required = true)
     private List<AffineParams> affineParams;
     @JsonProperty(value = "gamma", required = true)
     private double gamma;
+    private Map<TransformationType, String> customColors;
 
     public Size getSize() { return size; }
     public void setSize(Size size) { this.size = size; }
@@ -34,8 +36,8 @@ public class Config {
     public int getThreads() { return threads; }
     public void setThreads(int threads) { this.threads = threads; }
 
-    public double getSeed() { return seed; }
-    public void setSeed(double seed) { this.seed = seed; }
+    public long getSeed() { return seed; }
+    public void setSeed(long seed) { this.seed = seed; }
 
     public List<AffineParams> getAffineParams() {
         return affineParams;
@@ -59,5 +61,13 @@ public class Config {
 
     public void setGamma(double gamma) {
         this.gamma = gamma;
+    }
+
+    public Map<TransformationType, String> getCustomColors() {
+        return customColors;
+    }
+
+    public void setCustomColors(Map<TransformationType, String> customColors) {
+        this.customColors = customColors;
     }
 }

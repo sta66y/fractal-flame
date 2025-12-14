@@ -1,0 +1,27 @@
+package service;
+
+import model.AppConfig;
+
+public class InputValidator {
+
+    public static void validate(AppConfig config) {
+        if (config.width() <= 0 || config.height() <= 0)
+            throw new IllegalArgumentException("Некорректный размер изображения");
+
+        if (config.iterationCount() <= 0)
+            throw new IllegalArgumentException("iterationCount должен быть > 0");
+
+        if (config.threadCount() <= 0)
+            throw new IllegalArgumentException("threads должен быть > 0");
+
+        if (config.gamma() <= 0)
+            throw new IllegalArgumentException("gamma должен быть > 0");
+
+        if (config.transformationConfigs() == null || config.transformationConfigs().isEmpty())
+            throw new IllegalArgumentException("TransformationConfig не заданы");
+
+        if (config.outputPath() == null)
+            throw new IllegalArgumentException("outputPath не задан");
+    }
+
+}
