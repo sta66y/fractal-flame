@@ -1,13 +1,10 @@
 package model;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import java.awt.Color;
 import java.util.concurrent.atomic.AtomicIntegerArray;
 import java.util.concurrent.atomic.AtomicLongArray;
 
 public class Histogram {
-    private static final Logger logger = LogManager.getLogger(Histogram.class);
 
     public int getWidth() {
         return width;
@@ -25,6 +22,9 @@ public class Histogram {
     private final AtomicLongArray blueSum;
 
     private final AtomicIntegerArray hitCount;
+
+    private int maxHitCount = 0;
+    private long maxColor = 0;
 
     public Histogram(int width, int height) {
         this.width = width;
@@ -50,12 +50,13 @@ public class Histogram {
     }
 
     public int getMaxHitCount() {
-        int max = 0;
+        if (maxHitCount != 0) return maxHitCount;
+
         for (int i = 0; i < hitCount.length(); i++) {
             int current = hitCount.get(i);
-            if (current > max) max = current;
+            if (current > maxHitCount) maxHitCount = current;
         }
-        return max;
+        return maxHitCount;
     }
 
     public int getHitCount(int index) {
@@ -63,13 +64,14 @@ public class Histogram {
     }
 
     public long getMaxColor() {
-        long max = 0;
+        if (maxColor != 0) return maxColor;
+
         for (int i = 0; i < redSum.length(); i++) {
-            max = Math.max(max, redSum.get(i));
-            max = Math.max(max, greenSum.get(i));
-            max = Math.max(max, blueSum.get(i));
+            maxColor = Math.max(maxColor, redSum.get(i));
+            maxColor = Math.max(maxColor, greenSum.get(i));
+            maxColor = Math.max(maxColor, blueSum.get(i));
         }
-        return max;
+        return maxColor;
     }
 
     public int getSize() {

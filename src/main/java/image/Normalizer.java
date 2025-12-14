@@ -1,9 +1,13 @@
 package image;
 
 import model.Histogram;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import java.util.concurrent.atomic.AtomicLongArray;
 
 public class Normalizer {
+    private static final Logger logger = LogManager.getLogger(Normalizer.class);
+
     public double[][] normalize(Histogram histogram) {
         int size = histogram.getSize();
 
@@ -14,6 +18,8 @@ public class Normalizer {
         double[] normalizedRed = new double[size];
         double[] normalizedGreen = new double[size];
         double[] normalizedBlue = new double[size];
+
+        logger.info("Применение нормализации...");
 
         long maxColor = histogram.getMaxColor();
         if (maxColor == 0) maxColor = 1;

@@ -19,7 +19,7 @@ public class LogCorrection {
         double[] outG = new double[size];
         double[] outB = new double[size];
 
-        logger.info("Логарифмическая коррекция");
+        logger.info("Применение логарифмической коррекции...");
 
         double logDenominator = Math.log(1.0 + maxHitCount);
 

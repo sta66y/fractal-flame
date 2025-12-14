@@ -14,7 +14,7 @@ public class ImageCreator {
 
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 
-        logger.info("Создание изображения");
+        logger.info("Создание изображения...");
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int index = y * width + x;
@@ -36,7 +36,6 @@ public class ImageCreator {
             }
         }
 
-        logger.info("Изображение создано");
         return image;
     }
 }

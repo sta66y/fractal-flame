@@ -11,9 +11,8 @@ public class BoundsCalculator {
     private final TransformationSelector transformationSelector;
     private final Random random;
 
-    private static final double START_X_POSITION = 0;
-    private static final double START_Y_POSITION = 0;
     private static final double PADDING_PERCENT = 0.05;
+    private static final double MIN_VALUE = 0.05;
 
     private static final int BOUNDS_ITERATIONS = 10000;
 
@@ -23,11 +22,13 @@ public class BoundsCalculator {
     }
 
     private double[] addSpace(double minX, double minY, double maxX, double maxY) {
+        logger.info("Добавление отступов...");
+
         double width = maxX - minX;
         double height = maxY - minY;
 
-        double paddingX = Math.max(width * PADDING_PERCENT, 0.0001);
-        double paddingY = Math.max(height * PADDING_PERCENT, 0.0001);
+        double paddingX = Math.max(width * PADDING_PERCENT, MIN_VALUE);
+        double paddingY = Math.max(height * PADDING_PERCENT, MIN_VALUE);
 
         double viewMinX = minX - paddingX;
         double viewMaxX = maxX + paddingX;
@@ -40,14 +41,16 @@ public class BoundsCalculator {
     double[] calculateBounds() {
         logger.info("Вычисление границ фрактала ({} итераций)...", BOUNDS_ITERATIONS);
 
-        double x = START_X_POSITION, y = START_Y_POSITION;
+        double x = random.nextDouble();
+        double y = random.nextDouble();
+
         double minX = Double.MAX_VALUE;
         double maxX = -Double.MAX_VALUE;
         double minY = Double.MAX_VALUE;
         double maxY = -Double.MAX_VALUE;
 
         for (int i = 0; i < BOUNDS_ITERATIONS; i++) {
-            Transformation transformation = transformationSelector.getRandomTransformation(random); //TODO подумать
+            Transformation transformation = transformationSelector.getRandomTransformation(random);
             double[] nextPoint = transformation.apply(x, y);
             x = nextPoint[0];
             y = nextPoint[1];

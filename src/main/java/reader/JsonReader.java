@@ -15,7 +15,7 @@ public class JsonReader {
     public static Config readJson(Path path) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
-        logger.info("Чтение конфига из {}", path);
+        logger.info("Чтение конфига из {}...", path);
 
         try {
             return mapper.readValue(path.toFile(), Config.class);

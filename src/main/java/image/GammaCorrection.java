@@ -1,6 +1,10 @@
 package image;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class GammaCorrection {
+    private static final Logger logger = LogManager.getLogger(GammaCorrection.class);
 
     private final double invGamma;
 
@@ -9,6 +13,7 @@ public class GammaCorrection {
     }
 
     public double[][] apply(double[][] normalized) {
+        logger.info("Применение гамма коррекции...");
         double[] inR = normalized[0];
         double[] inG = normalized[1];
         double[] inB = normalized[2];

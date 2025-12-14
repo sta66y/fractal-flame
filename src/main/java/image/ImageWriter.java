@@ -11,8 +11,8 @@ public class ImageWriter {
     private static final Logger logger = LogManager.getLogger(ImageWriter.class);
 
     public void writeImage(BufferedImage image, Path path) throws IOException {
+        logger.info("Запись изображения в {}...", path);
         try {
-            logger.info("Запись изображения");
             ImageIO.write(image, "png", path.toFile());
         } catch (IOException _) {
             throw new IOException("Не удалось сохранить изображение в файл");
