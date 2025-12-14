@@ -3,6 +3,7 @@ package academy;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Callable;
 import cli.converter.AffineParamsConverter;
 import cli.converter.TransformationConfigConverter;
@@ -10,6 +11,7 @@ import model.AffineParams;
 import model.AppConfig;
 import model.Histogram;
 import model.TransformationConfig;
+import model.TransformationType;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import picocli.CommandLine;
@@ -18,6 +20,7 @@ import picocli.CommandLine.Option;
 import render.RenderEngine;
 import render.transformation.Transformation;
 import render.transformation.TransformationFactory;
+import service.ColorPalette;
 import service.ConfigLoader;
 import service.ImageService;
 
@@ -96,6 +99,12 @@ public class Application implements Callable<Integer> {
     )
     private double gamma;
 
+    @Option(
+        names = {"--colors"},
+        description = "Цвета для функций в формате <функция_N>:<hex_цвета>,<функция_N>:<hex_цвета>.. Дефолт - рандом"
+    )
+    private Map<TransformationType, String> customColors;
+
 
     @Override
     public Integer call() {
@@ -110,12 +119,14 @@ public class Application implements Callable<Integer> {
                 threadCount,
                 affineParams,
                 transformationConfigs,
-                gamma
+                gamma,
+                customColors
             );
 
-            List<Transformation> transformations = TransformationFactory.build(config);
+            ColorPalette colorPalette = new ColorPalette(config);
+            List<Transformation> transformations = TransformationFactory.build(config, colorPalette);
 
-            RenderEngine renderEngine = new RenderEngine(transformations, seed);
+            RenderEngine renderEngine = new RenderEngine(transformations, config);
             Histogram histogram = renderEngine.render(config);
 
             new ImageService().save(histogram, config, gamma);
@@ -125,7 +136,8 @@ public class Application implements Callable<Integer> {
             logger.fatal(e);
             return 2;
         } catch (Exception e) {
-            throw new RuntimeException(e); //TODO пересмотреть исключения
+            logger.fatal(e);
+            return 1;
         }
     }
 
