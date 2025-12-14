@@ -17,11 +17,13 @@ public class InputValidator {
         if (config.gamma() <= 0)
             throw new IllegalArgumentException("gamma должен быть > 0");
 
+        if (config.symmetryLevel() < 1)
+            throw new IllegalArgumentException("symmetryLevel должен быть >= 1");
+
         if (config.transformationConfigs() == null || config.transformationConfigs().isEmpty())
             throw new IllegalArgumentException("TransformationConfig не заданы");
 
         if (config.outputPath() == null)
             throw new IllegalArgumentException("outputPath не задан");
     }
-
 }

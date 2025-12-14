@@ -4,6 +4,7 @@ import model.Histogram;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import render.transformation.Transformation;
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -13,13 +14,18 @@ public class FractalRenderer {
 
     private final TransformationSelector transformationSelector;
     private final ViewMapper viewMapper;
+    private final SymmetryTransformer symmetryTransformer;
     private final long seed;
 
     private static final int WARMUP_ITERATIONS = 1000;
 
-    public FractalRenderer(TransformationSelector transformationSelector, ViewMapper viewMapper, long seed) {
+    public FractalRenderer(TransformationSelector transformationSelector,
+                           ViewMapper viewMapper,
+                           SymmetryTransformer symmetryTransformer,
+                           long seed) {
         this.transformationSelector = transformationSelector;
         this.viewMapper = viewMapper;
+        this.symmetryTransformer = symmetryTransformer;
         this.seed = seed;
     }
 
@@ -41,6 +47,37 @@ public class FractalRenderer {
         return threads;
     }
 
+    private void render(Histogram histogram, long iterationsCount, double x, double y, Random random) {
+        int width = histogram.getWidth();
+        int height = histogram.getHeight();
+
+        logger.info("Рендеринг начат для потока {} (симметрия уровня {})",
+            Thread.currentThread().getName(), symmetryTransformer.getSymmetryLevel());
+
+        for (long iteration = 0; iteration < iterationsCount; iteration++) {
+            Transformation transformation = transformationSelector.getRandomTransformation(random);
+            double[] nextPoint = transformation.apply(x, y);
+            x = nextPoint[0];
+            y = nextPoint[1];
+
+            double[][] symmetricPoints = symmetryTransformer.applySymmetry(x, y);
+            Color[] symmetricColors = symmetryTransformer.applySymmetry(transformation.getColor());
+
+            for (int i = 0; i < symmetricPoints.length; i++) {
+                double symX = symmetricPoints[i][0];
+                double symY = symmetricPoints[i][1];
+                Color symColor = symmetricColors[i];
+
+                if (viewMapper.isPointInView(symX, symY)) {
+                    int[] pixelCoordinates = viewMapper.getPixelCoordinates(symX, symY, width, height);
+                    histogram.addPoint(pixelCoordinates[0], pixelCoordinates[1], symColor);
+                }
+            }
+        }
+
+        logger.info("Рендеринг завершен для потока {}", Thread.currentThread().getName());
+    }
+
     private double[] warmup(double x, double y, Random random) {
         logger.info("Прогрев ({} итераций)...", WARMUP_ITERATIONS);
         for (int i = 0; i < WARMUP_ITERATIONS; i++) {
@@ -51,27 +88,6 @@ public class FractalRenderer {
         }
 
         return new double[]{x, y};
-    }
-
-    private void render(Histogram histogram, long iterationsCount, double x, double y, Random random) {
-        int width = histogram.getWidth();
-        int height = histogram.getHeight();
-
-        logger.info("Рендеринг начат для потока {}", Thread.currentThread().getName());
-
-        for (long iteration = 0; iteration < iterationsCount; iteration++) {
-            Transformation transformation = transformationSelector.getRandomTransformation(random);
-            double[] nextPoint = transformation.apply(x, y);
-            x = nextPoint[0];
-            y = nextPoint[1];
-
-            if (viewMapper.isPointInView(x, y)) {
-                int[] pixelCoordinates = viewMapper.getPixelCoordinates(x, y, width, height);
-                histogram.addPoint(pixelCoordinates[0], pixelCoordinates[1], transformation.getColor());
-            }
-        }
-
-        logger.info("Рендеринг завершен для потока {}", Thread.currentThread().getName());
     }
 
     private double[] getStartCoordinates(Random random) {
@@ -86,6 +102,4 @@ public class FractalRenderer {
         long remainder = total % threads;
         return base + (index < remainder ? 1 : 0);
     }
-
-
 }
