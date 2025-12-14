@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import cli.converter.AffineParamsConverter;
 import cli.converter.TransformationConfigConverter;
+import cli.converter.TransformationTypeConverter;
 import model.AffineParams;
 import model.AppConfig;
 import model.Histogram;
@@ -73,7 +74,7 @@ public class Application implements Callable<Integer> {
 
     @Option(
         names = {"-ap", "--affine-params"},
-        description = "Конфигурация аффинных преобразований, строка формата <a>,<b>,<c>,<d>,<e>,<f>:<a>,<b>,<c>,<d>,<e>,<f>..." +
+        description = "Конфигурация аффинных преобразований, строка формата <a>,<b>,<c>,<d>,<e>,<f>/<a>,<b>,<c>,<d>,<e>,<f>..." +
             "Если указать только 6 параметров - применятся для каждой функции.",
         converter = AffineParamsConverter.class
     )
@@ -93,17 +94,34 @@ public class Application implements Callable<Integer> {
     private Path configPath;
 
     @Option(
-        names = {"-g", "--gamma"},
+        names = {"-g", "--gamma-correction"},
         description = "Гамма",
         defaultValue = "2.2"
     )
     private double gamma;
 
     @Option(
+        names = {"-eg"},
+        description = "Включить гамма-коррекцию",
+        defaultValue = "false"
+    )
+    private boolean enableGamma;
+
+    @Option(
         names = {"--colors"},
-        description = "Цвета для функций в формате <функция_N>:<hex_цвета>,<функция_N>:<hex_цвета>.. Дефолт - рандом"
+        description = "Цвета для функций в формате трансформация=HEX,трансформация=HEX (пример: heart=#FFFFFF,polar=#FF0000). Дефолт - рандом",
+        split = ",",
+        mapFallbackValue = "",
+        converter = TransformationTypeConverter.class
     )
     private Map<TransformationType, String> customColors;
+
+    @Option(
+        names = {"-s", "--symmetry-level "},
+        description = "Уровень симметрии",
+        defaultValue = "1"
+    )
+    private int symmetryLevel;
 
 
     @Override
@@ -120,7 +138,9 @@ public class Application implements Callable<Integer> {
                 affineParams,
                 transformationConfigs,
                 gamma,
-                customColors
+                customColors,
+                enableGamma,
+                symmetryLevel
             );
 
             ColorPalette colorPalette = new ColorPalette(config);
@@ -129,7 +149,7 @@ public class Application implements Callable<Integer> {
             RenderEngine renderEngine = new RenderEngine(transformations, config);
             Histogram histogram = renderEngine.render(config);
 
-            new ImageService().save(histogram, config, gamma);
+            new ImageService().save(histogram, config);
 
             return 0;
         } catch (IOException e) {

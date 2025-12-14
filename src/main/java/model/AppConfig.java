@@ -14,5 +14,7 @@ public record AppConfig(
     List<AffineParams> affineParams,
     List<TransformationConfig> transformationConfigs,
     double gamma,
-    Map<TransformationType, String> customColors
+    Map<TransformationType, String> customColors,
+    boolean enableGamma,
+    int symmetryLevel
 ) {}

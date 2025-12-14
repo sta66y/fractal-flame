@@ -19,9 +19,12 @@ public class ImageProcessor {
         this.gammaCorrection = new GammaCorrection(gamma);
     }
 
-    public double[][] correctImage(Histogram histogram) {
+    public double[][] correctImage(Histogram histogram, boolean enableGamma) {
         double[][] normalized = normalizer.normalize(histogram);
         double[][] logCorrected = logCorrection.apply(histogram, normalized);
+
+        if (!enableGamma) return logCorrected;
+
         return gammaCorrection.apply(logCorrected);
     }
 }

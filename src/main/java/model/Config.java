@@ -6,67 +6,70 @@ import java.util.List;
 import java.util.Map;
 
 public class Config {
-    @JsonProperty(required = true)
     private Size size;
-    @JsonProperty(value = "iteration_count", required = true)
+
+    @JsonProperty(value = "iteration_count")
     private int iterationCount;
-    @JsonProperty(value = "output_path", required = true)
+
+    @JsonProperty(value = "output_path")
     private Path outputPath;
-    @JsonProperty(required = true)
-    private int threads;
-    @JsonProperty(required = true)
-    private long seed;
+
+    private Integer threads;
+
+    private Long seed;
+
     @JsonProperty(value = "functions", required = true)
     private List<TransformationConfig> transformations;
-    @JsonProperty(value = "affine_params", required = true)
+
+    @JsonProperty(value = "affine_params")
     private List<AffineParams> affineParams;
-    @JsonProperty(value = "gamma", required = true)
-    private double gamma;
+
+    @JsonProperty(value = "gamma")
+    private Double gamma = 2.2;
+
+    @JsonProperty(value = "enable_gamma")
+    private Boolean gammaCorrectionEnabled;
+
+    @JsonProperty(value = "symmetry_level")
+    private Integer symmetryLevel;
+
     private Map<TransformationType, String> customColors;
 
     public Size getSize() { return size; }
     public void setSize(Size size) { this.size = size; }
 
-    public int getIterationCount() { return iterationCount; }
-    public void setIterationCount(int iterationCount) { this.iterationCount = iterationCount; }
+    public Integer getIterationCount() { return iterationCount; }
+    public void setIterationCount(Integer iterationCount) { this.iterationCount = iterationCount; }
 
     public Path getOutputPath() { return outputPath; }
     public void setOutputPath(Path outputPath) { this.outputPath = outputPath; }
 
-    public int getThreads() { return threads; }
-    public void setThreads(int threads) { this.threads = threads; }
+    public Integer getThreads() { return threads; }
+    public void setThreads(Integer threads) { this.threads = threads; }
 
-    public long getSeed() { return seed; }
-    public void setSeed(long seed) { this.seed = seed; }
+    public Long getSeed() { return seed; }
+    public void setSeed(Long seed) { this.seed = seed; }
 
-    public List<AffineParams> getAffineParams() {
-        return affineParams;
+    public List<TransformationConfig> getTransformations() { return transformations; }
+    public void setTransformations(List<TransformationConfig> transformations) { this.transformations = transformations; }
+
+    public List<AffineParams> getAffineParams() { return affineParams; }
+    public void setAffineParams(List<AffineParams> affineParams) { this.affineParams = affineParams; }
+
+    public Double getGamma() { return gamma; }
+    public void setGamma(Double gamma) { this.gamma = gamma; }
+
+    public Boolean isGammaCorrectionEnabled() { return gammaCorrectionEnabled; }
+    public void setGammaCorrectionEnabled(Boolean gammaCorrectionEnabled) {
+        this.gammaCorrectionEnabled = gammaCorrectionEnabled;
     }
 
-    public void setAffineParams(List<AffineParams> affineParams) {
-        this.affineParams = affineParams;
+    public Integer getSymmetryLevel() { return symmetryLevel; }
+    public void setSymmetryLevel(Integer symmetryLevel) {
+        this.symmetryLevel = symmetryLevel;
     }
 
-    public List<TransformationConfig> getTransformations() {
-        return transformations;
-    }
-
-    public void setTransformations(List<TransformationConfig> transformations) {
-        this.transformations = transformations;
-    }
-
-    public double getGamma() {
-        return gamma;
-    }
-
-    public void setGamma(double gamma) {
-        this.gamma = gamma;
-    }
-
-    public Map<TransformationType, String> getCustomColors() {
-        return customColors;
-    }
-
+    public Map<TransformationType, String> getCustomColors() { return customColors; }
     public void setCustomColors(Map<TransformationType, String> customColors) {
         this.customColors = customColors;
     }

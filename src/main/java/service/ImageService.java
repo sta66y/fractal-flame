@@ -9,9 +9,9 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 public class ImageService {
-    public void save(Histogram histogram, AppConfig config, double gamma) throws IOException {
-        ImageProcessor imageProcessor = new ImageProcessor(gamma);
-        double[][] corrected = imageProcessor.correctImage(histogram);
+    public void save(Histogram histogram, AppConfig config) throws IOException {
+        ImageProcessor imageProcessor = new ImageProcessor(config.gamma());
+        double[][] corrected = imageProcessor.correctImage(histogram, config.enableGamma());
 
         ImageCreator imageCreator = new ImageCreator();
         ImageWriter imageWriter = new ImageWriter();

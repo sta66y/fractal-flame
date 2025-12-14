@@ -1,8 +1,6 @@
 package cli.converter;
 
 import model.AffineParams;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import picocli.CommandLine.ITypeConverter;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +13,7 @@ public class AffineParamsConverter implements ITypeConverter<List<AffineParams>>
     public List<AffineParams> convert(String s) {
         List<AffineParams> affineParams = new ArrayList<>();
 
-        String[] parts = s.split(":");
+        String[] parts = s.split("/");
         for (String part : parts) {
             String[] affine = part.split(",");
 
