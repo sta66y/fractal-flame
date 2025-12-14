@@ -101,7 +101,7 @@ public class Application implements Callable<Integer> {
     private double gamma;
 
     @Option(
-        names = {"-eg"},
+        names = {"--enable-gamma"},
         description = "Включить гамма-коррекцию",
         defaultValue = "false"
     )

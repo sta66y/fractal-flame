@@ -18,6 +18,7 @@ public class FractalRenderer {
     private final long seed;
 
     private static final int WARMUP_ITERATIONS = 1000;
+    private static final int LOG_INTERVAL = 1_000_000;
 
     public FractalRenderer(TransformationSelector transformationSelector,
                            ViewMapper viewMapper,
@@ -51,8 +52,11 @@ public class FractalRenderer {
         int width = histogram.getWidth();
         int height = histogram.getHeight();
 
-        logger.info("Рендеринг начат для потока {} (симметрия уровня {})",
-            Thread.currentThread().getName(), symmetryTransformer.getSymmetryLevel());
+        String threadName = Thread.currentThread().getName();
+        logger.info("Рендеринг начат для потока {} ({} итераций)",
+            threadName, iterationsCount);
+
+        long nextLogPoint = LOG_INTERVAL;
 
         for (long iteration = 0; iteration < iterationsCount; iteration++) {
             Transformation transformation = transformationSelector.getRandomTransformation(random);
@@ -72,6 +76,14 @@ public class FractalRenderer {
                     int[] pixelCoordinates = viewMapper.getPixelCoordinates(symX, symY, width, height);
                     histogram.addPoint(pixelCoordinates[0], pixelCoordinates[1], symColor);
                 }
+            }
+
+            if (iteration == nextLogPoint) {
+                double percent = (iteration * 100.0) / iterationsCount;
+                logger.info("Поток {}: выполнено {}/{} итераций ({}%)",
+                    threadName, iteration, iterationsCount, percent);
+
+                nextLogPoint = Math.min(iterationsCount, nextLogPoint + LOG_INTERVAL);
             }
         }
 

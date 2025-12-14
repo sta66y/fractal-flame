@@ -2,9 +2,10 @@
 
 echo "Testing image properties..."
 
-# Аргументы для запуска программы
 JAR_PATH="$1"
-ARGS="-Dlog4j2.level=OFF -w 800 -h 600 -o test_output.png"
+
+# Базовые параметры для теста
+ARGS="-w 100 -h 100 -n 1000 -o test_output.png --seed 12345 -f linear:1.0"
 
 # Генерация тестового изображения, если оно не существует
 if [ ! -f "test_output.png" ]; then
@@ -44,11 +45,11 @@ else
 fi
 
 # Проверка сигнатуры PNG (первые 8 байт должны быть 89 50 4E 47 0D 0A 1A 0A)
-PNG_SIGNATURE=$(dd if="test_output.png" bs=8 count=1 2>/dev/null | xxd -p)
+PNG_SIGNATURE=$(dd if="test_output.png" bs=8 count=1 2>/dev/null | xxd -p 2>/dev/null)
 if [ "$PNG_SIGNATURE" = "89504e470d0a1a0a" ]; then
     echo "✓ Image file has valid PNG signature"
 else
-    echo "✗ Image file does not have valid PNG signature"
+    echo "✗ Image file does not have valid PNG signature (got: $PNG_SIGNATURE)"
     exit 1
 fi
 

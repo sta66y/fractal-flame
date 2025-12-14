@@ -85,4 +85,23 @@ public class TransformationTestBase {
 
         verify(mockAffine).apply(1, 1);
     }
+
+    @Test
+    @DisplayName("SwirlTransformation: должно правильно применять закручивание")
+    void swirlTransformation_Correctness() {
+        AffineTransformation mockAffine = mock(AffineTransformation.class);
+        when(mockAffine.apply(1, 0)).thenReturn(new double[]{1, 0});
+
+        SwirlTransformation t = new SwirlTransformation(1.0, Color.RED, mockAffine);
+        double[] result = t.apply(1, 0);
+
+        double r = Math.sqrt(1 * 1 + 0 * 0);
+        double theta = Math.atan2(0, 1);
+        double newTheta = theta + 1.0 * r;
+        double expectedX = r * Math.cos(newTheta);
+        double expectedY = r * Math.sin(newTheta);
+
+        assertArrayEquals(new double[]{expectedX, expectedY}, result, 1e-9);
+        verify(mockAffine).apply(1, 0);
+    }
 }

@@ -2,9 +2,10 @@
 
 echo "Testing basic functionality..."
 
-# Аргументы для запуска программы
 JAR_PATH="$1"
-ARGS="-Dlog4j2.level=OFF -w 800 -h 600 -o test_output.png"
+
+# Базовые параметры для теста
+ARGS="-w 100 -h 100 -n 1000 -o test_output.png --seed 12345 -f linear:1.0"
 
 # Запуск Java-программы
 echo "Running: java -jar $JAR_PATH $ARGS"

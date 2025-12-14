@@ -27,7 +27,7 @@ public class AffineParamsConverterTest {
     @Test
     @DisplayName("Должен создавать список, если input состоит из нескольких групп правильных параметров")
     void convert_ShouldConvertSuccessfully_WhenArgumentsAreCorrect() throws Exception {
-        String input = "3.14,2.12,1.0,0.0,0.0,0.0:0.12,1.12,1.5,2.0,3.4,5.3";
+        String input = "3.14,2.12,1.0,0.0,0.0,0.0/0.12,1.12,1.5,2.0,3.4,5.3";
         AffineParams expectedParams1 = AffineParams.create(
             3.14, 2.12, 1.0, 0.0, 0.0, 0.0
         );
@@ -53,7 +53,7 @@ public class AffineParamsConverterTest {
     @Test
     @DisplayName("Должен выбрасывать ошибку, если количество параметров в одном из блоков не 6")
     void convert_ShouldThrowException_WhenIncorrectNumberOfArgumentsInOneBlock() {
-        String input = "3.14,2.12,1.0,0.0,0.0,0.0:3.14,2.12,0.0,0.0,0.0";
+        String input = "3.14,2.12,1.0,0.0,0.0,0.0/3.14,2.12,0.0,0.0,0.0";
 
         assertThrows(Exception.class, () -> converter.convert(input));
     }

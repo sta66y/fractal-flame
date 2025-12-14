@@ -28,7 +28,7 @@ public class ImageProcessorTest {
 
         ImageProcessor processor = new ImageProcessor(normalizer, logCorrection, gammaCorrection);
 
-        double[][] result = processor.correctImage(histogram);
+        double[][] result = processor.correctImage(histogram, true);
 
         assertArrayEquals(gammaArray, result, "Результат должен быть массивом после гамма-коррекции");
 

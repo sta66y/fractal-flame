@@ -8,9 +8,12 @@ measure_time() {
     output_file="test_output_${threads}_threads.png"
     echo "Running with $threads threads..."
 
+    # Параметры для теста производительности (уменьшим размер для скорости)
+    ARGS="-w 400 -h 300 -n 5000 -t $threads -o $output_file --seed 12345 -f linear:1.0"
+
     # Измерение времени выполнения
     START_TIME=$(date +%s)
-    java -jar "$JAR_PATH" -Dlog4j2.level=OFF -w 1920 -h 1080 -t "$threads" -o "$output_file"
+    java -jar "$JAR_PATH" $ARGS
     EXIT_CODE=$?
     END_TIME=$(date +%s)
 
@@ -40,6 +43,9 @@ if [ ! -f "$JAR_PATH" ]; then
     echo "✗ JAR file '$JAR_PATH' does not exist."
     exit 1
 fi
+
+# Очистка старых файлов
+rm -f test_output*.png performance_results.csv 2>/dev/null
 
 # Инициализация файла с результатами
 echo "threads,duration_seconds" > performance_results.csv
