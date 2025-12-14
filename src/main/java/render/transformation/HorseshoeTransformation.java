@@ -16,7 +16,7 @@ public class HorseshoeTransformation extends AbstractTransformation {
         double sqrt = Math.sqrt(Math.pow(x1, 2) + Math.pow(y1, 2));
 
         double x2 = (x1 - y1) * (x1 + y1) / sqrt;
-        double y2 = (2 * x1 * y1) / sqrt;
+        double y2 = 2 * x1 * y1 / sqrt;
 
         return new double[] {x2, y2};
     }

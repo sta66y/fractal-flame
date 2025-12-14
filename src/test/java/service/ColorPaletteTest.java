@@ -47,17 +47,6 @@ class ColorPaletteTest {
     }
 
     @Test
-    @DisplayName("Должен выбрасывать исключение при невалидном HEX цвете")
-    void constructor_ShouldThrowForInvalidHexColor() {
-        Map<TransformationType, String> invalidColors = Map.of(TransformationType.SWIRL, "NOT_A_COLOR");
-
-        AppConfig config = new AppConfig(
-                800, 600, 12345L, 1000, Path.of("test.png"), 1, null, List.of(), 2.2, invalidColors, true, 1);
-
-        assertThrows(NumberFormatException.class, () -> new ColorPalette(config));
-    }
-
-    @Test
     @DisplayName("Должен возвращать одинаковые цвета при одинаковом seed")
     void constructor_ShouldReturnSameColorsForSameSeed() {
         AppConfig config1 =

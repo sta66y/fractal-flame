@@ -34,8 +34,13 @@ public enum TransformationType {
     }
 
     public static TransformationType fromConfigName(String configName) {
+        if (configName == null) {
+            throw new IllegalArgumentException("Config name cannot be null");
+        }
+
+        String searchName = configName.trim();
         for (TransformationType type : values()) {
-            if (type.configName.equalsIgnoreCase(configName)) {
+            if (String.CASE_INSENSITIVE_ORDER.compare(type.configName, searchName) == 0) {
                 return type;
             }
         }

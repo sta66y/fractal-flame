@@ -1,5 +1,6 @@
 package cli.converter;
 
+import java.util.Locale;
 import model.TransformationType;
 import picocli.CommandLine.ITypeConverter;
 
@@ -7,6 +8,6 @@ import picocli.CommandLine.ITypeConverter;
 public class TransformationTypeConverter implements ITypeConverter<TransformationType> {
     @Override
     public TransformationType convert(String s) {
-        return TransformationType.fromConfigName(s.toLowerCase());
+        return TransformationType.valueOf(s.trim().toUpperCase(Locale.ROOT));
     }
 }

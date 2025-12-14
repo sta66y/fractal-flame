@@ -13,7 +13,7 @@ import org.apache.logging.log4j.Logger;
  * Палитра цветов для преобразований. Генерирует случайные цвета по умолчанию, либо загружает пользовательские из
  * конфига. Гарантирует уникальный цвет для каждого типа преобразования.
  */
-public class ColorPalette {
+public final class ColorPalette {
     private static final Logger logger = LogManager.getLogger(ColorPalette.class);
 
     private final Random random;
@@ -27,23 +27,32 @@ public class ColorPalette {
      * @throws NumberFormatException если неверный формат цвета в конфиге
      */
     public ColorPalette(AppConfig config) {
-        random = new Random(config.seed());
-        setDefaultColors();
+        if (config == null) {
+            throw new IllegalArgumentException("Config cannot be null");
+        }
 
-        if (config.customColors() != null) {
+        random = new Random(config.seed());
+
+        if (config.customColors() != null && !config.customColors().isEmpty()) {
             logger.info("Загрузка кастомных цветов...");
+            Map<TransformationType, Color> loadedColors = new HashMap<>();
+
             try {
                 for (Map.Entry<TransformationType, String> entry :
                         config.customColors().entrySet()) {
-                    colors.put(entry.getKey(), Color.decode(entry.getValue()));
+                    loadedColors.put(entry.getKey(), Color.decode(entry.getValue()));
                 }
+                colors.putAll(loadedColors);
+                return;
             } catch (NumberFormatException e) {
-                throw new NumberFormatException("Ошибка парсинга кастомных цветов");
+                logger.warn("Ошибка парсинга кастомных цветов, используются случайные", e);
             }
-
         } else {
             logger.warn("Кастомных цветов не обнаружено");
         }
+
+        // Генерация случайных цветов (дефолтный вариант)
+        setDefaultColors();
     }
 
     /** Заполняет палитру случайными цветами для всех типов преобразований. */

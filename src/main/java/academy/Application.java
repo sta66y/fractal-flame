@@ -146,10 +146,10 @@ public class Application implements Callable<Integer> {
 
             return 0;
         } catch (IOException e) {
-            logger.fatal(e);
+            logger.fatal("Ошибка ввода-вывода: {}", e.getMessage());
             return 2;
         } catch (Exception e) {
-            logger.fatal(e);
+            logger.fatal("Неизвестная ошибка: {}", e.getMessage());
             return 1;
         }
     }

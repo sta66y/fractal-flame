@@ -89,7 +89,7 @@ public class FractalRenderer {
             }
 
             if (i == nextLog) {
-                double percent = (i * 100.0) / iterationsCount;
+                double percent = i * 100.0 / iterationsCount;
                 logger.info("Поток {}: {}/{} ({}%)", threadName, i, iterationsCount, percent);
                 nextLog = Math.min(iterationsCount, nextLog + LOG_INTERVAL);
             }

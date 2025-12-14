@@ -31,7 +31,7 @@ public class Histogram {
         this.width = width;
         this.height = height;
 
-        int size = getSize();
+        int size = width * height;
 
         greenSum = new AtomicLongArray(size);
         redSum = new AtomicLongArray(size);

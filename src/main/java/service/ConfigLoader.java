@@ -1,5 +1,6 @@
 package service;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
@@ -33,7 +34,6 @@ public class ConfigLoader {
      * @param enableGamma флаг гамма-коррекции из CLI
      * @param symmetryLevel уровень симметрии из CLI
      * @return объединенная и валидированная конфигурация
-     * @throws Exception если ошибка чтения файла или валидации
      */
     public static AppConfig mergeWithCli(
             Path configPath,
@@ -49,7 +49,7 @@ public class ConfigLoader {
             Map<TransformationType, String> customColors,
             boolean enableGamma,
             int symmetryLevel)
-            throws Exception {
+            throws IOException, IllegalArgumentException {
 
         Config jsonConfig = null;
         if (configPath != null) {
