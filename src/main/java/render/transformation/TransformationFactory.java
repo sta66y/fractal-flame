@@ -11,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import service.ColorPalette;
 
+/** Фабрика для создания списка трансформаций из конфигурации.*/
 public class TransformationFactory {
     private static final Logger logger = LogManager.getLogger(TransformationFactory.class);
 
@@ -25,7 +26,7 @@ public class TransformationFactory {
 
         for (int i = 0; i < config.transformationConfigs().size(); i++) {
             TransformationConfig transformationConfig =
-                    config.transformationConfigs().get(i);
+                config.transformationConfigs().get(i);
             TransformationType type = transformationConfig.type();
             double weight = transformationConfig.weight();
             AffineParams params = getAffine(config, i);

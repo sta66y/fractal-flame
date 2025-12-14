@@ -4,6 +4,7 @@ import java.awt.image.BufferedImage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+/** Создает BufferedImage из нормализованных цветовых каналов.*/
 public class ImageCreator {
     private static final Logger logger = LogManager.getLogger(ImageCreator.class);
 

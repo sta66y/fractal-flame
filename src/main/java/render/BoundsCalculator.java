@@ -5,6 +5,10 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import render.transformation.Transformation;
 
+/**
+ * Вычисляет границы фрактала для определения области видимости.
+ * Добавляет отступы для лучшего отображения.
+ */
 public class BoundsCalculator {
     private static final Logger logger = LogManager.getLogger(BoundsCalculator.class);
 
@@ -17,7 +21,7 @@ public class BoundsCalculator {
     private static final int BOUNDS_ITERATIONS = 10000;
 
     public BoundsCalculator(
-            TransformationSelector transformationSelector, Random random, SymmetryTransformer symmetryTransformer) {
+        TransformationSelector transformationSelector, Random random, SymmetryTransformer symmetryTransformer) {
         this.transformationSelector = transformationSelector;
         this.random = random;
         this.symmetryTransformer = symmetryTransformer;
@@ -25,9 +29,9 @@ public class BoundsCalculator {
 
     double[] calculateBounds() {
         logger.info(
-                "Вычисление границ фрактала ({} итераций, симметрия уровня {})...",
-                BOUNDS_ITERATIONS,
-                symmetryTransformer.getSymmetryLevel());
+            "Вычисление границ фрактала ({} итераций, симметрия уровня {})...",
+            BOUNDS_ITERATIONS,
+            symmetryTransformer.getSymmetryLevel());
 
         double x = random.nextDouble();
         double y = random.nextDouble();

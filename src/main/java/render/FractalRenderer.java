@@ -9,6 +9,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import render.transformation.Transformation;
 
+/** Рендерер фракталов. Генерирует точки многопоточно через случайные преобразования.*/
 public class FractalRenderer {
     private static final Logger logger = LogManager.getLogger(FractalRenderer.class);
 
@@ -20,98 +21,106 @@ public class FractalRenderer {
     private static final int WARMUP_ITERATIONS = 1000;
     private static final int LOG_INTERVAL = 1_000_000;
 
+    /**
+     * @param transformationSelector источник преобразований
+     * @param viewMapper маппер координат
+     * @param symmetryTransformer генератор симметрий
+     * @param seed базовый seed
+     */
     public FractalRenderer(
-            TransformationSelector transformationSelector,
-            ViewMapper viewMapper,
-            SymmetryTransformer symmetryTransformer,
-            long seed) {
+        TransformationSelector transformationSelector,
+        ViewMapper viewMapper,
+        SymmetryTransformer symmetryTransformer,
+        long seed) {
         this.transformationSelector = transformationSelector;
         this.viewMapper = viewMapper;
         this.symmetryTransformer = symmetryTransformer;
         this.seed = seed;
     }
 
-    List<Thread> createThreads(Histogram histogram, long iterationsCount, int threadsCount) {
+    /**
+     * Создает потоки для рендеринга.
+     *
+     * @param histogram целевая гистограмма
+     * @param iterationsCount всего итераций
+     * @param threadsCount потоков
+     * @return список потоков (не запущены)
+     */
+    public List<Thread> createThreads(Histogram histogram, long iterationsCount, int threadsCount) {
         List<Thread> threads = new ArrayList<>(threadsCount);
         for (int i = 0; i < threadsCount; i++) {
-            int finalI = i;
+            int index = i;
             threads.add(new Thread(() -> {
-                Random random = new Random(seed + finalI);
-
-                double[] startPoint = getStartCoordinates(random);
-                double[] warmedPoint = warmup(startPoint[0], startPoint[1], random);
-
-                long iterationsCountForThread = getIterationsCountForEachThread(iterationsCount, threadsCount, finalI);
-
-                render(histogram, iterationsCountForThread, warmedPoint[0], warmedPoint[1], random);
+                Random random = new Random(seed + index);
+                double[] start = getStartCoords(random);
+                double[] warmed = warmup(start[0], start[1], random);
+                long threadIterations = calcIterations(iterationsCount, threadsCount, index);
+                render(histogram, threadIterations, warmed[0], warmed[1], random);
             }));
         }
         return threads;
     }
 
+    /** Основной цикл рендеринга для потока. */
     private void render(Histogram histogram, long iterationsCount, double x, double y, Random random) {
         int width = histogram.getWidth();
         int height = histogram.getHeight();
-
         String threadName = Thread.currentThread().getName();
-        logger.info("Рендеринг начат для потока {} ({} итераций)", threadName, iterationsCount);
+        logger.info("Старт потока {} ({} итераций)", threadName, iterationsCount);
 
-        long nextLogPoint = LOG_INTERVAL;
+        long nextLog = LOG_INTERVAL;
 
-        for (long iteration = 0; iteration < iterationsCount; iteration++) {
-            Transformation transformation = transformationSelector.getRandomTransformation(random);
-            double[] nextPoint = transformation.apply(x, y);
-            x = nextPoint[0];
-            y = nextPoint[1];
+        for (long i = 0; i < iterationsCount; i++) {
+            Transformation t = transformationSelector.getRandomTransformation(random);
+            double[] next = t.apply(x, y);
+            x = next[0];
+            y = next[1];
 
-            double[][] symmetricPoints = symmetryTransformer.applySymmetry(x, y);
-            Color[] symmetricColors = symmetryTransformer.applySymmetry(transformation.getColor());
+            double[][] symPoints = symmetryTransformer.applySymmetry(x, y);
+            Color[] symColors = symmetryTransformer.applySymmetry(t.getColor());
 
-            for (int i = 0; i < symmetricPoints.length; i++) {
-                double symX = symmetricPoints[i][0];
-                double symY = symmetricPoints[i][1];
-                Color symColor = symmetricColors[i];
-
-                if (viewMapper.isPointInView(symX, symY)) {
-                    int[] pixelCoordinates = viewMapper.getPixelCoordinates(symX, symY, width, height);
-                    histogram.addPoint(pixelCoordinates[0], pixelCoordinates[1], symColor);
+            for (int j = 0; j < symPoints.length; j++) {
+                double sx = symPoints[j][0];
+                double sy = symPoints[j][1];
+                if (viewMapper.isPointInView(sx, sy)) {
+                    int[] coords = viewMapper.getPixelCoordinates(sx, sy, width, height);
+                    histogram.addPoint(coords[0], coords[1], symColors[j]);
                 }
             }
 
-            if (iteration == nextLogPoint) {
-                double percent = (iteration * 100.0) / iterationsCount;
-                logger.info(
-                        "Поток {}: выполнено {}/{} итераций ({}%)", threadName, iteration, iterationsCount, percent);
-
-                nextLogPoint = Math.min(iterationsCount, nextLogPoint + LOG_INTERVAL);
+            if (i == nextLog) {
+                double percent = (i * 100.0) / iterationsCount;
+                logger.info("Поток {}: {}/{} ({}%)", threadName, i, iterationsCount, percent);
+                nextLog = Math.min(iterationsCount, nextLog + LOG_INTERVAL);
             }
         }
 
-        logger.info("Рендеринг завершен для потока {}", Thread.currentThread().getName());
+        logger.info("Завершен поток {}", threadName);
     }
 
+    /** Прогрев до аттрактора. */
     private double[] warmup(double x, double y, Random random) {
-        logger.info("Прогрев ({} итераций)...", WARMUP_ITERATIONS);
         for (int i = 0; i < WARMUP_ITERATIONS; i++) {
-            Transformation transformation = transformationSelector.getRandomTransformation(random);
-            double[] nextPoint = transformation.apply(x, y);
-            x = nextPoint[0];
-            y = nextPoint[1];
+            Transformation t = transformationSelector.getRandomTransformation(random);
+            double[] next = t.apply(x, y);
+            x = next[0];
+            y = next[1];
         }
-
         return new double[] {x, y};
     }
 
-    private double[] getStartCoordinates(Random random) {
-        double x = random.nextDouble() * 2 - 1;
-        double y = random.nextDouble() * 2 - 1;
-
-        return new double[] {x, y};
+    /** Случайная стартовая точка в [-1, 1]. */
+    private double[] getStartCoords(Random random) {
+        return new double[] {
+            random.nextDouble() * 2 - 1,
+            random.nextDouble() * 2 - 1
+        };
     }
 
-    private long getIterationsCountForEachThread(long total, int threads, int index) {
+    /** Распределение итераций по потокам. */
+    private long calcIterations(long total, int threads, int index) {
         long base = total / threads;
-        long remainder = total % threads;
-        return base + (index < remainder ? 1 : 0);
+        long rem = total % threads;
+        return base + (index < rem ? 1 : 0);
     }
 }

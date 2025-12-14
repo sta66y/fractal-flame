@@ -2,11 +2,18 @@ package render;
 
 import java.awt.Color;
 
+/**
+ * Генератор симметричных точек и цветов. Создает вращательную симметрию
+ * заданного уровня (n-лучевая симметрия). При symmetryLevel=1 симметрия не применяется.
+ */
 public class SymmetryTransformer {
     private final int symmetryLevel;
     private final double[] cosAngles;
     private final double[] sinAngles;
 
+    /**
+     * @param symmetryLevel уровень симметрии (количество лучей)
+     */
     public SymmetryTransformer(int symmetryLevel) {
         this.symmetryLevel = symmetryLevel;
 
@@ -21,10 +28,18 @@ public class SymmetryTransformer {
         }
     }
 
+    /** Возвращает уровень симметрии. */
     public int getSymmetryLevel() {
         return symmetryLevel;
     }
 
+    /**
+     * Применяет вращательную симметрию к точке.
+     *
+     * @param x исходная X координата
+     * @param y исходная Y координата
+     * @return массив симметричных точек [symmetryLevel][2]
+     */
     public double[][] applySymmetry(double x, double y) {
         if (symmetryLevel == 1) {
             return new double[][] {{x, y}};
@@ -43,6 +58,12 @@ public class SymmetryTransformer {
         return result;
     }
 
+    /**
+     * Создает массив одинаковых цветов для всех лучей симметрии.
+     *
+     * @param color исходный цвет
+     * @return массив цветов длины symmetryLevel
+     */
     public Color[] applySymmetry(Color color) {
         if (symmetryLevel == 1) {
             return new Color[] {color};

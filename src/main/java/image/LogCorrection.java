@@ -4,6 +4,10 @@ import model.Histogram;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+/**
+ * Применяет логарифмическую коррекцию к нормализованным цветовым каналам.
+ * Усиливает видимость редких точек фрактала.
+ */
 public class LogCorrection {
     private static final Logger logger = LogManager.getLogger(LogCorrection.class);
 

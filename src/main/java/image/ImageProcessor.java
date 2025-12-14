@@ -2,6 +2,10 @@ package image;
 
 import model.Histogram;
 
+/**
+ * Обрабатывает гистограмму для получения финального изображения.
+ * Применяет нормализацию, логарифмическую и гамма-коррекцию.
+ */
 public class ImageProcessor {
     private final Normalizer normalizer;
     private final LogCorrection logCorrection;

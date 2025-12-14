@@ -5,6 +5,10 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Модель JSON конфигурации приложения.
+ * Аннотации JsonProperty обеспечивают десериализацию из JSON.
+ */
 public class Config {
     private Size size;
 

@@ -4,6 +4,10 @@ import java.awt.Color;
 import java.util.concurrent.atomic.AtomicIntegerArray;
 import java.util.concurrent.atomic.AtomicLongArray;
 
+/**
+ * Гистограмма для накопления цветовых данных фрактала.
+ * Потокобезопасна благодаря Atomic массивам.
+ */
 public class Histogram {
 
     public int getWidth() {
