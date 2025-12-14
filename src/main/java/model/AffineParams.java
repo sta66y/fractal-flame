@@ -7,10 +7,7 @@ import java.util.Random;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Параметры аффинного преобразования.
- * Хранит матрицу 2x2 (a,b,c,d) и вектор сдвига (e,f).
- */
+/** Параметры аффинного преобразования. Хранит матрицу 2x2 (a,b,c,d) и вектор сдвига (e,f). */
 public class AffineParams {
     private static final Logger logger = LogManager.getLogger(AffineParams.class);
 
@@ -28,12 +25,12 @@ public class AffineParams {
 
     @JsonCreator
     public AffineParams(
-        @JsonProperty("a") double a,
-        @JsonProperty("b") double b,
-        @JsonProperty("c") double c,
-        @JsonProperty("d") double d,
-        @JsonProperty("e") double e,
-        @JsonProperty("f") double f) {
+            @JsonProperty("a") double a,
+            @JsonProperty("b") double b,
+            @JsonProperty("c") double c,
+            @JsonProperty("d") double d,
+            @JsonProperty("e") double e,
+            @JsonProperty("f") double f) {
         this.a = a;
         this.b = b;
         this.c = c;
@@ -105,11 +102,11 @@ public class AffineParams {
         if (o == null || getClass() != o.getClass()) return false;
         AffineParams params = (AffineParams) o;
         return Double.compare(a, params.a) == 0
-            && Double.compare(b, params.b) == 0
-            && Double.compare(c, params.c) == 0
-            && Double.compare(d, params.d) == 0
-            && Double.compare(e, params.e) == 0
-            && Double.compare(f, params.f) == 0;
+                && Double.compare(b, params.b) == 0
+                && Double.compare(c, params.c) == 0
+                && Double.compare(d, params.d) == 0
+                && Double.compare(e, params.e) == 0
+                && Double.compare(f, params.f) == 0;
     }
 
     @Override

@@ -9,8 +9,8 @@ import org.apache.logging.log4j.Logger;
 import render.transformation.Transformation;
 
 /**
- * Движок рендеринга фракталов. Координирует весь процесс: настройка границ,
- * создание гистограммы, запуск потоков рендеринга.
+ * Движок рендеринга фракталов. Координирует весь процесс: настройка границ, создание гистограммы, запуск потоков
+ * рендеринга.
  */
 public class RenderEngine {
     private static final Logger logger = LogManager.getLogger(RenderEngine.class);
@@ -30,11 +30,8 @@ public class RenderEngine {
     }
 
     /**
-     * Основной метод рендеринга. Выполняет:
-     * 1. Расчет границ фрактала
-     * 2. Создание гистограммы и ViewMapper
-     * 3. Запуск многопоточного рендеринга
-     * 4. Ожидание завершения всех потоков
+     * Основной метод рендеринга. Выполняет: 1. Расчет границ фрактала 2. Создание гистограммы и ViewMapper 3. Запуск
+     * многопоточного рендеринга 4. Ожидание завершения всех потоков
      *
      * @param config конфигурация рендеринга
      * @return гистограмма с результатом
@@ -42,20 +39,20 @@ public class RenderEngine {
      */
     public Histogram render(AppConfig config) throws InterruptedException {
         logger.info(
-            "Начало рендеринга: {}x{}, {} итераций, {} потоков, симметрия уровня {}",
-            config.width(),
-            config.height(),
-            config.iterationCount(),
-            config.threadCount(),
-            config.symmetryLevel());
+                "Начало рендеринга: {}x{}, {} итераций, {} потоков, симметрия уровня {}",
+                config.width(),
+                config.height(),
+                config.iterationCount(),
+                config.threadCount(),
+                config.symmetryLevel());
 
         BoundsCalculator boundsCalculator =
-            new BoundsCalculator(transformationSelector, new Random(seed), symmetryTransformer);
+                new BoundsCalculator(transformationSelector, new Random(seed), symmetryTransformer);
         double[] bounds = boundsCalculator.calculateBounds();
 
         ViewMapper viewMapper = new ViewMapper(bounds[0], bounds[1], bounds[2], bounds[3]);
         FractalRenderer fractalRenderer =
-            new FractalRenderer(transformationSelector, viewMapper, symmetryTransformer, seed);
+                new FractalRenderer(transformationSelector, viewMapper, symmetryTransformer, seed);
 
         Histogram histogram = new Histogram(config.width(), config.height());
 

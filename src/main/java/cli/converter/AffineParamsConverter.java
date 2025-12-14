@@ -5,10 +5,7 @@ import java.util.List;
 import model.AffineParams;
 import picocli.CommandLine.ITypeConverter;
 
-/**
- * Конвертер строки в список аффинных параметров.
- * Формат: a,b,c,d,e,f/a,b,c,d,e,f...
- */
+/** Конвертер строки в список аффинных параметров. Формат: a,b,c,d,e,f/a,b,c,d,e,f... */
 public class AffineParamsConverter implements ITypeConverter<List<AffineParams>> {
 
     private static final int COUNT_PARAMS = 6;

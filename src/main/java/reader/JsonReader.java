@@ -9,10 +9,7 @@ import model.Config;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Читает JSON конфигурацию из файла.
- * Использует Jackson для десериализации.
- */
+/** Читает JSON конфигурацию из файла. Использует Jackson для десериализации. */
 public class JsonReader {
     private static final Logger logger = LogManager.getLogger(JsonReader.class);
 

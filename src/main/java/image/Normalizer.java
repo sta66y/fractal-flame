@@ -5,7 +5,7 @@ import model.Histogram;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/** Нормализует цветовые каналы гистограммы в диапазон [0, 1].*/
+/** Нормализует цветовые каналы гистограммы в диапазон [0, 1]. */
 public class Normalizer {
     private static final Logger logger = LogManager.getLogger(Normalizer.class);
 

@@ -6,10 +6,7 @@ import model.TransformationConfig;
 import model.TransformationType;
 import picocli.CommandLine.ITypeConverter;
 
-/**
- * Конвертер строки в список конфигураций трансформаций.
- * Формат: функция:вес,функция:вес...
- */
+/** Конвертер строки в список конфигураций трансформаций. Формат: функция:вес,функция:вес... */
 public class TransformationConfigConverter implements ITypeConverter<List<TransformationConfig>> {
     @Override
     public List<TransformationConfig> convert(String s) {
@@ -27,7 +24,7 @@ public class TransformationConfigConverter implements ITypeConverter<List<Transf
 
             try {
                 TransformationConfig transformationConfig =
-                    new TransformationConfig(type, Double.parseDouble(transformation[1]));
+                        new TransformationConfig(type, Double.parseDouble(transformation[1]));
 
                 transformationConfigs.add(transformationConfig);
             } catch (NumberFormatException e) {

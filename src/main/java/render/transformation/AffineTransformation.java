@@ -2,7 +2,7 @@ package render.transformation;
 
 import model.AffineParams;
 
-/** Аффинное преобразование: применяет матрицу 2x2 и сдвиг к точке.*/
+/** Аффинное преобразование: применяет матрицу 2x2 и сдвиг к точке. */
 public class AffineTransformation {
     private final AffineParams affineParams;
 

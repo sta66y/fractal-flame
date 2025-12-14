@@ -1,4 +1,4 @@
 package model;
 
-/** Размер изображения.*/
+/** Размер изображения. */
 public record Size(int width, int height) {}

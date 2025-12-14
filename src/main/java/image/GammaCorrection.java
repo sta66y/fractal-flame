@@ -3,9 +3,7 @@ package image;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Применяет гамма-коррекцию к нормализованным каналам изображения.
- */
+/** Применяет гамма-коррекцию к нормализованным каналам изображения. */
 public class GammaCorrection {
     private static final Logger logger = LogManager.getLogger(GammaCorrection.class);
 

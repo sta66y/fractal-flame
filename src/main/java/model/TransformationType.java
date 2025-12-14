@@ -3,10 +3,7 @@ package model;
 import java.awt.Color;
 import render.transformation.*;
 
-/**
- * Типы трансформаций фрактала.
- * Каждый тип связан с конкретным классом трансформации.
- */
+/** Типы трансформаций фрактала. Каждый тип связан с конкретным классом трансформации. */
 public enum TransformationType {
     HEART("heart", HeartTransformation::new),
     POLAR("polar", PolarTransformation::new),

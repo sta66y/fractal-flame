@@ -10,9 +10,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * Палитра цветов для преобразований. Генерирует случайные цвета по умолчанию,
- * либо загружает пользовательские из конфига. Гарантирует уникальный цвет
- * для каждого типа преобразования.
+ * Палитра цветов для преобразований. Генерирует случайные цвета по умолчанию, либо загружает пользовательские из
+ * конфига. Гарантирует уникальный цвет для каждого типа преобразования.
  */
 public class ColorPalette {
     private static final Logger logger = LogManager.getLogger(ColorPalette.class);
@@ -21,8 +20,8 @@ public class ColorPalette {
     private final Map<TransformationType, Color> colors = new HashMap<>();
 
     /**
-     * Создает палитру. Если в конфиге есть customColors - загружает их,
-     * иначе генерирует случайные цвета для всех типов преобразований.
+     * Создает палитру. Если в конфиге есть customColors - загружает их, иначе генерирует случайные цвета для всех типов
+     * преобразований.
      *
      * @param config конфигурация приложения
      * @throws NumberFormatException если неверный формат цвета в конфиге
@@ -35,7 +34,7 @@ public class ColorPalette {
             logger.info("Загрузка кастомных цветов...");
             try {
                 for (Map.Entry<TransformationType, String> entry :
-                    config.customColors().entrySet()) {
+                        config.customColors().entrySet()) {
                     colors.put(entry.getKey(), Color.decode(entry.getValue()));
                 }
             } catch (NumberFormatException e) {

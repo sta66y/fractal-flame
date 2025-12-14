@@ -9,7 +9,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import render.transformation.Transformation;
 
-/** Рендерер фракталов. Генерирует точки многопоточно через случайные преобразования.*/
+/** Рендерер фракталов. Генерирует точки многопоточно через случайные преобразования. */
 public class FractalRenderer {
     private static final Logger logger = LogManager.getLogger(FractalRenderer.class);
 
@@ -28,10 +28,10 @@ public class FractalRenderer {
      * @param seed базовый seed
      */
     public FractalRenderer(
-        TransformationSelector transformationSelector,
-        ViewMapper viewMapper,
-        SymmetryTransformer symmetryTransformer,
-        long seed) {
+            TransformationSelector transformationSelector,
+            ViewMapper viewMapper,
+            SymmetryTransformer symmetryTransformer,
+            long seed) {
         this.transformationSelector = transformationSelector;
         this.viewMapper = viewMapper;
         this.symmetryTransformer = symmetryTransformer;
@@ -111,10 +111,7 @@ public class FractalRenderer {
 
     /** Случайная стартовая точка в [-1, 1]. */
     private double[] getStartCoords(Random random) {
-        return new double[] {
-            random.nextDouble() * 2 - 1,
-            random.nextDouble() * 2 - 1
-        };
+        return new double[] {random.nextDouble() * 2 - 1, random.nextDouble() * 2 - 1};
     }
 
     /** Распределение итераций по потокам. */

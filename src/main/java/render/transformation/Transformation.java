@@ -2,7 +2,7 @@ package render.transformation;
 
 import java.awt.Color;
 
-/** Интерфейс трансформации - определяет базовые операции.*/
+/** Интерфейс трансформации - определяет базовые операции. */
 public interface Transformation {
     double getWeight();
 

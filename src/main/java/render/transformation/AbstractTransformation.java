@@ -2,10 +2,7 @@ package render.transformation;
 
 import java.awt.Color;
 
-/**
- * Базовая абстрактная трансформация.
- * Содержит общую логику для всех трансформаций.
- */
+/** Базовая абстрактная трансформация. Содержит общую логику для всех трансформаций. */
 public abstract class AbstractTransformation implements Transformation {
 
     protected final double weight;

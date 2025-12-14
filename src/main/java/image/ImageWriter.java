@@ -7,7 +7,7 @@ import javax.imageio.ImageIO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/** Сохраняет BufferedImage в PNG файл.*/
+/** Сохраняет BufferedImage в PNG файл. */
 public class ImageWriter {
     private static final Logger logger = LogManager.getLogger(ImageWriter.class);
 

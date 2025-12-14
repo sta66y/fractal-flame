@@ -9,9 +9,8 @@ import org.apache.logging.log4j.Logger;
 import render.transformation.Transformation;
 
 /**
- * Селектор преобразований с весами. Выбирает случайное преобразование
- * на основе их весовых коэффициентов. Использует TreeMap для
- * эффективного поиска по шкале накопленных весов.
+ * Селектор преобразований с весами. Выбирает случайное преобразование на основе их весовых коэффициентов. Использует
+ * TreeMap для эффективного поиска по шкале накопленных весов.
  */
 public class TransformationSelector {
     private static final Logger logger = LogManager.getLogger(TransformationSelector.class);
@@ -19,9 +18,7 @@ public class TransformationSelector {
     /** Шкала накопленных весов: (сумма весов) -> преобразование */
     private final TreeMap<Double, Transformation> scaleWeights;
 
-    /**
-     * @param transformations список преобразований с весами
-     */
+    /** @param transformations список преобразований с весами */
     public TransformationSelector(List<Transformation> transformations) {
         this.scaleWeights = buildWeightScale(transformations);
     }
