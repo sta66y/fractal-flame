@@ -41,7 +41,7 @@ Build:
     - ./mvnw clean package shade:shade -DskipTests=true -Djacoco.skip=true
   artifacts:
     paths:
-      - target/project-1.0.jar
+      - target/*.jar
 
 Run Black Box Tests:
   stage: blackbox-tests
@@ -49,7 +49,7 @@ Run Black Box Tests:
     - job: Build
       artifacts: true
   script:
-    - ./tests/run.sh tests/cases target/project-1.0.jar
+    - ./tests/run.sh tests/cases target/*.jar
 
 before_script:
   - apt-get update -y
