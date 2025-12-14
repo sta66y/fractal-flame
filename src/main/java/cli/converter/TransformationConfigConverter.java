@@ -1,23 +1,34 @@
 package cli.converter;
 
 import model.TransformationConfig;
+import model.TransformationType;
 import picocli.CommandLine.ITypeConverter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class TransformationConfigConverter implements ITypeConverter<List<TransformationConfig>> {
     @Override
-    public List<TransformationConfig> convert(String s) throws Exception {
+    public List<TransformationConfig> convert(String s) {
         List<TransformationConfig> transformationConfigs = new ArrayList<>();
 
         String[] parts = s.split(",");
         for (String part : parts) {
             String[] transformation = part.split(":");
 
-            TransformationConfig transformationConfig =
-                new TransformationConfig(transformation[0], Double.parseDouble(transformation[1]));
+            if (transformation.length != 2) {
+                throw new IllegalArgumentException("Некорректный ввод трансформации и весов");
+            }
 
-            transformationConfigs.add(transformationConfig);
+            TransformationType type = TransformationType.fromConfigName(transformation[0]);
+
+            try {
+                TransformationConfig transformationConfig =
+                    new TransformationConfig(type, Double.parseDouble(transformation[1]));
+
+                transformationConfigs.add(transformationConfig);
+            } catch (NumberFormatException _) {
+                throw new NumberFormatException("Не удалось спарсить вес трансформации в double");
+            }
         }
 
         return transformationConfigs;

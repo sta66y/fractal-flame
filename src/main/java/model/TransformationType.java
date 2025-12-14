@@ -1,0 +1,44 @@
+package model;
+
+import render.transformation.*;
+import java.awt.Color;
+
+public enum TransformationType {
+    HEART("heart", HeartTransformation::new),
+    POLAR("polar", PolarTransformation::new),
+    HORSESHOE("horseshoe", HorseshoeTransformation::new),
+    LINEAR("linear", LinearTransformation::new),
+    SINUSOIDAL("sinusoidal", SinusoidalTransformation::new),
+    SWIRL("swirl", SwirlTransformation::new);
+
+    private final String configName;
+    private final TransformationCreator creator;
+
+    @FunctionalInterface
+    public interface TransformationCreator {
+        AbstractTransformation create(double weight, Color color, AffineTransformation affine);
+    }
+
+    TransformationType(String configName, TransformationCreator creator) {
+        this.configName = configName;
+        this.creator = creator;
+    }
+
+    public AbstractTransformation create(double weight, Color color,
+                                         AffineTransformation affine) {
+        return creator.create(weight, color, affine);
+    }
+
+    public String getConfigName() {
+        return configName;
+    }
+
+    public static TransformationType fromConfigName(String configName) {
+        for (TransformationType type : values()) {
+            if (type.configName.equalsIgnoreCase(configName)) {
+                return type;
+            }
+        }
+        throw new IllegalArgumentException("Неизвестная трансформация: " + configName);
+    }
+}
