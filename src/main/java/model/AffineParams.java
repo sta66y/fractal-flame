@@ -10,6 +10,11 @@ import java.util.Random;
 public class AffineParams {
     private static final Logger logger = LogManager.getLogger(AffineParams.class);
 
+    private static final double LINEAR_RANGE = 0.8;
+    private static final double TRANSLATION_RANGE = 1.0;
+    private static final double MAX_DETERMINANT = 0.5;
+    private static final int MAX_ATTEMPTS = 10_000;
+
     private final double a;
     private final double b;
     private final double c;
@@ -53,22 +58,25 @@ public class AffineParams {
     }
 
     private static double[] generateAffineParams(Random random) {
-        double[] params = new double[6];
-        do {
-            params[0] = random.nextDouble(-0.8, 0.8);
-            params[1] = random.nextDouble(-0.8, 0.8);
-            params[2] = random.nextDouble(-0.8, 0.8);
-            params[3] = random.nextDouble(-0.8, 0.8);
+        logger.info("Генерация рандомных аффинных параметров...");
 
-            double det = Math.abs(params[0]*params[3] - params[1]*params[2]);
-            if (det > 0 && det < 0.05) break;
-        } while (true);
+        for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+            double a = random.nextDouble(-LINEAR_RANGE, LINEAR_RANGE);
+            double b = random.nextDouble(-LINEAR_RANGE, LINEAR_RANGE);
+            double c = random.nextDouble(-LINEAR_RANGE, LINEAR_RANGE);
+            double d = random.nextDouble(-LINEAR_RANGE, LINEAR_RANGE);
 
-        params[4] = random.nextDouble(-1.0, 1.0);
-        params[5] = random.nextDouble(-1.0, 1.0);
+            double det = Math.abs(a * d - b * c);
+            if (det > 0 && det < MAX_DETERMINANT) {
+                double e = random.nextDouble(-TRANSLATION_RANGE, TRANSLATION_RANGE);
+                double f = random.nextDouble(-TRANSLATION_RANGE, TRANSLATION_RANGE);
+                return new double[]{a, b, c, d, e, f};
+            }
+        }
 
-        return params;
+        throw new IllegalStateException("Не удалось сгенерировать AffineParams");
     }
+
 
     public double getF() {
         return f;
@@ -109,7 +117,7 @@ public class AffineParams {
     @Override
     public String toString() {
         return
-            "a=" + a +
+            "{a=" + a +
             ", b=" + b +
             ", c=" + c +
             ", d=" + d +
